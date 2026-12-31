@@ -1,0 +1,2008 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Secant Dimensions of Non-Maximal Complex Isotropic and Orthogonal Grassmannians},
+  pdfauthor={Qian Peng and Peiwei Wu}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\IG}{\mathrm{IG}}
+\newcommand{\OG}{\mathrm{OG}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{Secant Dimensions of Non-Maximal Complex Isotropic and Orthogonal Grassmannians}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the dimensions of all secant varieties of non-maximal complex
+symplectic and orthogonal Grassmannians of isotropic \(k\)-planes in their
+Pl\"ucker embeddings, for \(k\ge 3\). Every symplectic member has the
+expected dimension at every order. In the orthogonal family exactly six
+secants are defective. They occur on \(\OG(3,8)\) at orders \(5,6,7\),
+on \(\OG(3,9)\) at order \(7\), and on \(\OG(4,10)\) at orders \(14,15\).
+The result includes the even orthogonal flags with Pl\"ucker weight
+\(\omega_{n-1}+\omega_n\). Clifford multiplication explains the defects.
+In the two even dimensions we prove transversality to the relevant
+determinantal strata after restricting the normal map to the exterior
+power. For three-planes, two transverse restrictions yield periodic
+recursions with steps \(27\) and \(54\). In higher degree we specialize
+isotropic planes so that relations between projected tangent spaces
+give independent directions in the kernel of a hyperplane projection.
+Groups of planes sharing a line provide the extra flexibility needed in
+degree four. Uniform estimates reduce the remaining questions to finite
+rank and integer calculations. We give reproducible certificates over
+the field of \(127\) elements and prove that they imply the required
+ranks over the complex numbers.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Five isotropic three-planes in a complex orthogonal eight-space give a
+first indication of what can go wrong. Their Pl\"ucker vectors vary on a
+cone of dimension \(10\) in \(\Lambda^3\CC^8\), so the expected dimension
+of the sums is \(50\). Clifford multiplication sends each vector to a
+rank-one \(8\times8\) matrix. At a general sum the rank constraint cuts
+out nine independent equations even on the \(56\)-dimensional exterior
+space. The sums have dimension \(47\), or \(46\) after projectivization.
+With an alternating form on the same eight-space, four summands already
+fill the \(48\)-dimensional primitive exterior space. We will see why the
+orthogonal obstruction is exceptional and how to prove independence or
+filling when no such obstruction occurs.
+
+\subsection{The classification}
+Let \(V\) have dimension \(N\) over \(\CC\). We write \(s=0\) for a
+nondegenerate symmetric form and \(s=1\) for a nondegenerate alternating
+form, so \(N\) is even when \(s=1\). The variety \(X_s(N,k)\) of totally
+isotropic vector \(k\)-planes is respectively \(\OG(k,N)\) or
+\(\IG(k,N)\). Its embedding sends \(U\) to the line \(\Lambda^k U\).
+The secant variety \(\sigma_r X\) is the Zariski closure of the union
+of the projective spans of \(r\) points of \(X\). In particular
+\(\sigma_1 X=X\). Our two dimension parameters are
+\begin{equation}\label{eq:dimensions}
+ D_s(N,k)=\binom Nk-s\binom N{k-2},\qquad
+ t_s(N,k)=1+k(N-k)-\binom{k+1}{2}+sk .
+\end{equation}
+These count the vector space spanned by the cone and the affine tangent
+space at a nonzero point, respectively. All secant dimensions in the
+theorem are projective.
+
+\begin{theorem}\label{thm:main}
+Suppose \(k\ge3\) and \(N\ge2k+2\). For every \(r\ge1\),
+\begin{equation}\label{eq:theorem}
+ \dim\sigma_r X_s(N,k)=\min\{rt_s(N,k),D_s(N,k)\}-1-\epsilon .
+\end{equation}
+For every \(\IG(k,2n)\) with \(3\le k<n\), the defect \(\epsilon\) is
+zero. For \(\OG(k,N)\), including \(\OG(n-1,2n)\) with weight
+\(\omega_{n-1}+\omega_n\), the complete list of nonzero defects is
+\[
+\begin{array}{@{}lrrrr@{}}
+\toprule
+ X & r & \text{Expected} & \text{Actual} & \epsilon\\
+\midrule
+ \OG(3,8)&5&49&46&3\\
+          &6&55&51&4\\
+          &7&55&54&1\\
+ \OG(3,9)&7&83&82&1\\
+ \OG(4,10)&14&209&205&4\\
+           &15&209&208&1\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+\begin{remark}[Boundary cases and embeddings]
+At \(k=n-1\) in type \(D_n\), either end weight alone forgets part of
+the flag, which explains the sum of weights in Theorem~\ref{thm:main}.
+The maximal even orthogonal components in their half-spin embeddings
+are spinor varieties \(\mathbb S_n\). The minimal spin embedding
+\(\omega_n\) of \(\OG(n,2n+1)\) identifies with \(\mathbb S_{n+1}\)
+by extending a maximal isotropic plane in one more dimension in a fixed
+component. Its secants for \(n\ge4\) are thus covered by Peng and
+Wu~\cite{PWSpin}, with the quadric \(Q^6\) at \(n=3\). The odd maximal
+Pl\"ucker polarization is \(2\omega_n\) and lies outside our theorem.
+Wu and Peng~\cite{WPLag} determine the dimensions of all secants of the
+complex Lagrangian Grassmannian \(\IG(n,2n)\). The cases \(k=1,2\),
+including \(\IG(2,2n)\) and \(\OG(2,N)\), and ordinary Grassmannians
+are also outside the present scope.
+\end{remark}
+
+\subsection{Previous work and the problem at the critical orders}
+
+Baur and Draisma~\cite{BD} studied higher secants of minimal adjoint
+orbits, which include the orthogonal two-plane case. The computations
+of Baur, Draisma and de Graaf~\cite{BDG} put secant dimensions of
+minimal orbits into a broader framework. For ordinary Grassmannians,
+Abo, Ottaviani and Peterson~\cite{AOP} gave nondefectivity ranges for
+planes, and Boralevi~\cite{Bor} treated orders at most twelve. In the
+maximal isotropic setting, Boralevi and Buczy\'nski~\cite{BB} computed
+the third and fourth Lagrangian secant dimensions. Freire, Massarenti
+and Rischter~\cite{FMR} used osculating projections to give sufficient
+conditions for nondefectivity of Lagrangian Grassmannians and spinor
+varieties. Galgano~\cite[Section~4]{Gal} studied symplectic isotropic
+Grassmannians in the geometry of secant lines and tangential varieties.
+
+The difficulty here is to control the last independent tangent sum and
+the first one that fills the linear span. The stationarity argument of
+Taveira Blomenhofer and Casarotti~\cite[Lemma~3.2]{BC} gives independence
+when there is enough unused dimension. At the two critical orders that
+dimension can be smaller than one tangent space. Our approach is to
+project until the last spaces to be added are lines. A projection usually
+leaves different rounding errors in its image and kernel. We arrange a
+specified number of coincidences in the image and recover the same
+number of independent vectors in the kernel.
+
+There are two further issues. Several columns recovered from one
+coincidence move together, and the two sides of a projection depend on
+the same centers. We keep each such group of columns together, as in the
+related arguments in~\cite{PWSpin,WPLag}. For the finite computations
+we adapt the character projection used for products of powers of linear
+forms in~\cite{PWChow}. All the rank arguments needed here are proved
+below. No secant classification from the companion papers is used as a
+premise.
+
+\subsection{Organization of the proof}
+Section~\ref{sec:rank} gives the rank criteria and
+Section~\ref{sec:clifford} proves the exceptional bounds.
+Section~\ref{sec:cubic} treats three-planes by two restrictions of equal
+codimension. Sections~\ref{sec:hyperplane} and~\ref{sec:counts} develop
+the hyperplane argument and prove the estimates for unbounded parameters.
+Section~\ref{sec:quartic} supplies a further construction in degree four
+and completes the finite enumeration. Appendix~\ref{sec:certificates}
+explains the exact rank certificates used throughout.
+
+\section{Tangent sums and insertion of subspaces}\label{sec:rank}
+
+\subsection{The two critical orders}
+Write \(E_i(V)=\Lambda^i V\) in the orthogonal case. In the symplectic
+case the relevant space is
+\[
+ E_i(V)=P_i(V)=\ker\bigl(\partial:\Lambda^i V\longrightarrow
+                 \Lambda^{i-2}V\bigr),
+\]
+where \(\partial\) contracts with the form. If \(L\) is multiplication
+by the inverse bivector, with an appropriate sign,
+\([\partial,L]\) acts by \(N/2-i\) in degree \(i\). The
+\(\mathfrak{sl}_2\) strings give injectivity of \(L\) below the middle,
+and dually the surjectivity of \(\partial\) in the degrees used here.
+The classical exterior-power decompositions~\cite[Lectures~17--20]{FH}
+give irreducibility of \(P_i(V)\) in type \(C\) and of \(\Lambda^i V\)
+below the middle in types \(B,D\). An initial isotropic coordinate wedge
+is a highest-weight vector. Its orbit therefore spans \(E_k(V)\), of
+dimension \(D_s(N,k)\).
+
+We write \([U]\) for a nonzero top wedge of a plane \(U\) and \(T(U)\)
+for the tangent to the affine cone at \([U]\). For a frame, also denoted
+by \(U\), and a form of matrix \(B\), infinitesimal changes \(Y\) satisfy
+\begin{equation}\label{eq:tangent}
+ Y^{\mathsf t}BU+U^{\mathsf t}BY=0 .
+\end{equation}
+The pairing with \(U\) maps \(V\) onto \(U^*\). Thus the equations impose
+all \(\binom{k+1}2-sk\) constraints independently. Factoring out changes
+of frame and adding one radial direction gives \(t_s(N,k)\).
+The tangent columns are the radial wedge and sums of wedges in which
+one letter has been replaced according to~\eqref{eq:tangent}.
+
+The addition map on \(r\) copies of the punctured cone has differential
+with image \(\sum_{\nu=1}^r T(U_\nu)\). Generic smoothness in
+characteristic zero identifies its general rank with
+\(1+\dim\sigma_r X_s(N,k)\). In particular, a rank at special centers
+gives a lower bound. Abbreviating \(D_s(N,k),t_s(N,k)\) by \(D,t\), the
+two critical orders are
+\begin{equation}\label{eq:critical}
+ r_-=\floor{D/t},\qquad r_+=\ceil{D/t}.
+\end{equation}
+Independence at \(r_-\) and spanning at \(r_+\) suffice for every order,
+by taking sublists or adding points. For the three exceptional varieties
+we test the intermediate orders separately.
+
+\subsection{Rank under projection}\label{sec:opens}
+A \emph{block} is one subspace with one moving parameter, usually an
+isometry. Its columns can be dependent on one another as functions of
+this parameter. The \emph{load} of a list of blocks is the sum of their
+individual dimensions, and its \emph{excess} is the load minus the
+dimension of the target. We seek rank equal to the smaller of these two
+dimensions, load and target dimension.
+
+For a quotient \(\pi:E\to F\), the rank of a list is the rank of its
+image plus the dimension of its span in \(\ker\pi\). A relation among
+image columns gives a kernel column by applying the same coefficients
+before projection. We group columns before projecting, keeping track of
+the kernel and image dimensions of each group. If these add up to the
+original load and both resulting excesses have the same weak sign, maximal
+rank in each of the two lists proves maximal rank in \(E\). Indeed both
+lists are then either independent or spanning.
+
+Rank lower bounds are open conditions on products of irreducible
+parameter spaces. To impose the two bounds simultaneously, it suffices
+that the parameter map to each of the two required families be dominant.
+There is no requirement of dominance onto their product. In successive
+projections a specialization proving rank for one list is released by
+openness before intersecting with the open condition on the other list.
+The same reasoning applies to a limit after invertible column operations
+over a punctured parameter curve, since a minor nonzero at the limit is
+nonzero at a general parameter.
+
+\subsection{An insertion estimate}\label{sec:insertion}
+The following form of stationarity allows several kinds of summands.
+It also distinguishes an arbitrary block from a sum of tangents with a
+common moving parameter.
+
+\begin{lemma}\label{lem:insert}
+Let a connected algebraic group act irreducibly on a space of dimension
+\(D\). Let \(A\) be the sum of independently general translates of
+specified blocks of dimensions at most \(M\). For a fresh general
+translate \(Z\) of a fixed \(q\)-space, \(A\cap Z=0\) if
+\[
+                     \operatorname{codim} A>(q-1)M.
+\]
+If each preceding block is a sum of at most \(b\) members of the orbit
+of \(Z\), the bound on the right can be replaced by \(bq(q-1)/2\).
+In particular \(q(q-1)/2\) suffices for a single orbit.
+\end{lemma}
+
+\begin{proof}
+Suppose \(i=\dim(A\cap Z)>0\) and \(A\) is proper. There is a block
+type already present whose addition strictly increases \(i\). Otherwise
+replacing one entry by a fresh general copy preserves the intersection
+itself. Both intersections are contained in the intersection for the
+augmented list and all three have dimension \(i\). Replacing entries
+successively gives the same intersection for two independent general
+lists with \(Z\) fixed. Only finitely many open conditions occur.
+For a fixed general first list and \(Z\), membership of a fixed vector
+in the second sum is closed on the open set of lists of maximum rank,
+by minors. Thus the intersection of all sums on that open set contains
+a nonzero vector. It is invariant and proper, a contradiction.
+
+A general \(Z\) contained in \(A\) forces \(A\) to contain its whole
+orbit and hence to fill the space. At most \(q-1\) additions therefore
+suffice to fill, proving the first bound. In the second situation each
+constituent meets the current sum in dimension at least the general
+minimum \(i\), even when the constituents move together. An addition
+costs at most \(b(q-i)\) dimensions. Summing over the strictly increasing
+positive values of \(i\) proves the assertion.
+\end{proof}
+
+For a batch of one type, the last insertion has the smallest available
+codimension. The function \code{direct} orders the batches by decreasing
+width, applies the single-orbit bound to the first, and uses the general
+bound thereafter. The multiple \(b\) is used only for tangents preceded
+by groups of tangents. In particular an entire list of widths at most
+\(M\) is independent if its load is at most \(D-M^2\). Finally, each
+independently moving line whose orbit spans adds one dimension until
+the space fills. This last assertion needs only the spanning property,
+even for a reducible representation.
+
+
+\section{The six orthogonal defects}\label{sec:clifford}
+
+A rank constraint in a matrix space need not have its usual codimension
+on a linear subspace. The issue in the opening example is precisely
+whether all nine normal directions remain visible on \(\Lambda^3 V\).
+
+\subsection{Even dimension}
+Suppose \(N=2h\) and \(k=h-1\). In a Witt decomposition
+\(V=A\oplus A^*\), Clifford multiplication on \(\Lambda^\bullet A\)
+is generated by exterior multiplication by letters of \(A\) and
+contraction by covectors. Denote the even and odd parts by \(S_0,S_1\).
+Antisymmetrizing the product of \(k\) generators gives a linear map
+\[
+ \Phi:\Lambda^k V\longrightarrow\Hom(S_0,S_{k\bmod 2}),
+ \qquad \dim S_0=\dim S_1=d=2^{h-1}.
+\]
+On a mutually perpendicular tuple the alternating sum equals \(k!\)
+times the product. Wedging with \(h-1\) coordinate letters has rank
+one on \(S_0\), since the complement has only one letter. Equivariance
+and transitivity give rank one at every isotropic center. Thus the image
+of the cone over \(\sigma_r X_0(2h,h-1)\) has matrix rank at most \(r\).
+
+\begin{lemma}\label{lem:normal}
+For \((N,k,r_0)=(8,3,4)\) or \((10,4,13)\), the affine secant dimension
+at \(r_0\le r\le d\) is at most \(D_0(N,k)-(d-r)^2\).
+\end{lemma}
+\begin{proof}
+At a rank-\(r\) matrix \(Z\), the Schur complement of an invertible
+\(r\)-minor identifies the normal space to the locus of matrices of rank
+at most \(r\) with \(\Hom(\ker Z,\coker Z)\). We test the map
+\begin{equation}\label{eq:normal}
+ \Lambda^k V\longrightarrow\Hom(\ker Z,\coker Z),\qquad
+ v\longmapsto \bigl(\Phi(v)|_{\ker Z}\bmod\operatorname{im}Z\bigr).
+\end{equation}
+For a sum of \(r_0\) rank-one terms, \code{spin} in
+Appendix~\ref{sec:certificates} verifies rank \(r_0\) of \(Z\) and
+ranks \(16\) and \(9\), respectively, of~\eqref{eq:normal}. It evaluates
+every antisymmetrized coordinate symbol between left and right nullspace
+bases. The rank of \(Z\) is bounded above by \(r_0\) over \(\CC\), so
+the same invertible minor lifts the two kernel bases by linear solution.
+Consequently the normal map is onto in characteristic zero.
+
+Both the column lines and the row lines of the rank-one terms span their
+respective spaces by irreducibility of the half-spin modules. Until rank
+\(d\), a general term enlarges both spaces simultaneously. The new kernel
+is then contained in the previous kernel and the new cokernel is a
+quotient of the previous cokernel. Restriction followed by quotient is
+surjective on the spaces of homomorphisms, so transversality persists.
+At the resulting sum the inverse image of the determinantal locus is
+smooth of codimension \((d-r)^2\). It contains the irreducible secant
+cone, giving the asserted bound.
+\end{proof}
+
+\subsection{Odd dimension and matching lower bounds}
+For \((N,k)=(9,3)\), the full exterior algebra on four letters has
+dimension \(16\). The additional Clifford generator is the parity
+operator, up to a normalization of the last vector. Multiplication by
+three isotropic coordinate letters has rank two. A sum of seven such
+terms is singular. The determinant polynomial on \(\Lambda^3 V\) is
+nonzero, since three perpendicular nonisotropic vectors give an
+invertible product. This proves an affine upper bound of \(83\).
+
+The calculation \code{tangent} uses the radial wedge and the derivatives
+from \((E_{ij}-E_{ji})B\), where \(E_{ij}\) are matrix units. Its exact
+minors give the following affine lower bounds.
+\begin{equation}\label{eq:exceptional}
+\begin{array}{@{}ccl@{}}
+\toprule
+ (N,k)&r&\text{Tangent ranks in order}\\
+\midrule
+ (8,3)&4,\ldots,8&40,\ 47,\ 52,\ 55,\ 56\\
+ (9,3)&6,7,8&78,\ 83,\ 84\\
+ (10,4)&13,\ldots,16&195,\ 206,\ 209,\ 210\\
+\bottomrule
+\end{array}
+\end{equation}
+These meet the minimum of the parameter bound, the ambient dimension
+and the Clifford bound. Each row begins with independence and ends with
+spanning. This proves Theorem~\ref{thm:main} for these three varieties
+at every order.
+
+\section{Two transverse restrictions for three-planes}\label{sec:cubic}
+
+Projecting a cubic tangent from a hyperplane produces a quadratic
+tangent. Such quadratic tangents can have substantial intersections.
+We instead keep together the coordinates meeting two transverse
+summands. The size of the summands is dictated by division of the
+ambient dimension by the tangent dimension.
+
+\subsection{The periods}
+In this section \(E(V)=E_3(V)\), \(D(N)=D_s(N,3)\), and
+\(t(N)=t_s(N,3)\). Define \(Q(N)=\floor{A(N)/81}\) using the table
+\[
+\begin{array}{@{}crccrc@{}}
+\toprule
+ s&h&t(N)&2A(N)&R&c(N)\\
+\midrule
+ 0&27&3N-14&9N^2+15N+88&616&3N-38\\
+ 1&54&3N-11&9N^2+6N-14&-77&6N-160\\
+\bottomrule
+\end{array}
+\]
+Polynomial division and two differences give
+\begin{equation}\label{eq:period}
+\begin{aligned}
+ 81D(N)&=t(N)A(N)+R,\\
+ A(N)-A(N-h)&=81c(N),& c(N)-c(N-h)&=h^2/9 .
+\end{aligned}
+\end{equation}
+The least residue \(J=A(N)\bmod81\) is constant on a progression of
+step \(h\), and lies between \(1\) and \(80\) by checking one period
+in each family. Thus \(D(N)-t(N)Q(N)=(t(N)J+R)/81\). This expression
+can lie outside \((0,t(N))\). For example
+\(D_0(210,3)=1\,521\,520=2470\cdot616\), whereas \(Q(210)=2469\).
+
+\subsection{The two quotients}
+Let \(L\subset V\) be nondegenerate of codimension \(h\) and set
+\(F=E(V)/E(L)\). At \(U\subset L\) the internal tangent is killed and
+the \(3h\) columns \(\Lambda^2U\wedge L^\perp\) survive. We call such a
+center restricted. A center allowed to move in \(V\) is unrestricted.
+
+The second quotient comes from an orthogonal direct sum
+\(V=A_0\oplus B_0\oplus C\) with \(\dim A_0=\dim B_0=h\). Here
+\(L=B_0\oplus C\), \(K=A_0\oplus C\), and
+\[
+               G=E(V)/(E(L)+E(K)).
+\]
+For \(\dim C=0\) or \(\dim C\ge4\), the coordinates involving both
+\(A_0\) and \(B_0\) identify \(G\) with the space of mixed rows.
+Indeed, in the alternating case a mixed wedge can be corrected to a
+primitive vector by internal wedges, since contraction on each internal
+space is onto its space of letters. The intersection of the internal
+primitive spaces is \(E(C)\). In particular
+\begin{equation}\label{eq:mixed}
+ \dim G=h^2(N-h-1)=6hx+bt(N),\qquad
+ x=c(N-h),\quad b=h^2/9 .
+\end{equation}
+
+\begin{lemma}\label{lem:two}
+For \(N=2h\) or \(N\ge2h+4\), \(x\) general centers on each of \(L,K\)
+and \(b\) general unrestricted centers give a basis of \(G\) by their
+projected columns, with \(3h\) columns per restricted center.
+\end{lemma}
+\begin{proof}
+The square case \(N=2h\) is certified in Appendix~\ref{sec:certificates}.
+On adjoining a nondegenerate \(d\)-space \(Z\) to \(C\), the new rows
+are \(A_0\otimes B_0\otimes Z\). Old columns lie in the old space.
+The \(b\) unrestricted centers supply the new \(Z\)-replacements of
+their mixed two-wedges. The count on each restricted side increases
+by \(hd/9\). A new center \(U\subset B_0\oplus Z\), for example,
+contributes
+\[
+          A_0\otimes\pr_{B_0\otimes Z}(\Lambda^2 U).
+\]
+These columns may also have old coordinates, which are immaterial
+after projection to the new rows.
+
+Write each of \(A_0,B_0\) as a sum of \(h/9\) nine-spaces. In the
+orthogonal case the summands are nondegenerate. In the symplectic case
+each has four hyperbolic pairs and one radical letter, with these last
+letters paired across summands. Consider one pair of summands \(A',B'\)
+and \(Z\). In \(A'\otimes B'\otimes Z\) the precise multiplicities are
+\[
+\begin{array}{@{}cccr@{}}
+\toprule
+ \text{Free factor}&\text{Space of centers}&\text{Centers}&\text{Columns}\\
+\midrule
+ A'&B'\oplus Z&d&27d\\
+ B'&A'\oplus Z&d&27d\\
+ Z&A'\oplus B'&9&27d\\
+\bottomrule
+\end{array}
+\]
+Each column is one free letter times a projected mixed two-wedge.
+For these \(81d\)-by-\(81d\) matrices, the ranks certified over
+\(\FF_{127}\) by \code{square\_rectangles} are
+\[
+\begin{array}{@{}crrrr@{}}
+\toprule
+ &d=4&5&6&7\\
+\midrule
+ s=0&324&405&486&567\\
+ s=1&324&\text{--}&486&\text{--}\\
+\bottomrule
+\end{array}
+\]
+The first family is chosen once per \(B'\), the second once per \(A'\),
+and the third once per ordered pair \((A',B')\). Localizing the free
+letter to a summand gives a direct sum of the displayed square matrices.
+In particular the third family uses \(9(h/9)^2=b\) centers, all
+isotropic in the old \(A_0\oplus B_0\), even if \(C=0\).
+The new-row rank is therefore attainable on the old unrestricted
+center space. Its open condition meets the old basis condition by
+Section~\ref{sec:opens}. The steps \(4,5,6,7\) generate every integer
+at least four, and \(4,6\) generate every even integer at least four.
+\end{proof}
+
+\begin{lemma}\label{lem:one}
+For \(N\ge h+8\), the columns in \(F\) from \(Q(N-h)+e\) restricted
+centers and \(c(N)\) unrestricted centers are independent if \(e=0\)
+and span if \(e=1\).
+\end{lemma}
+\begin{proof}
+The \(27\) admissible starts \(h+8\le N<2h+8\) in each family are
+direct rank certificates. For the induction step the exact sequence is
+\[
+ 0\longrightarrow E(K)/E(C)\longrightarrow F\longrightarrow G
+ \longrightarrow0 .
+\]
+We place \(Q(N-2h)+e\) centers in \(C\), \(x\) in \(L\), \(x\) in
+\(K\), and \(b\) unrestricted centers in \(V\). By~\eqref{eq:period}
+the first two counts total \(Q(N-h)+e\), and the last two total
+\(c(N)\). The centers on \(C\) and \(K\) give the preceding assertion
+in \(E(K)/E(C)\). For each center on \(K\) the \(t(N-h)\) internal
+columns and the \(3h\) external columns account for its entire tangent.
+Lemma~\ref{lem:two} gives a basis in \(G\). The two rank conditions
+hold simultaneously on the product of the four lists. Equivalently,
+by differencing the deficits in~\eqref{eq:period}, the deficit in \(F\)
+for \(e=0\) is \(3hJ/81\), and the surplus for \(e=1\) is
+\(3h(81-J)/81\).
+\end{proof}
+
+\begin{proposition}\label{prop:cubic}
+Theorem~\ref{thm:main} holds for \(k=3\).
+\end{proposition}
+\begin{proof}
+The initial dimensions \(8\le N<h+18\) follow from
+Section~\ref{sec:clifford} and the original tangent matrices in
+Appendix~\ref{sec:certificates}. Additional direct orthogonal tests cover
+\begin{equation}\label{eq:extra}
+             N=48,\ 56,\ 75,\ 102,\ 129,\ 156,\ 183,\ 210 .
+\end{equation}
+At every other step \(N\ge h+18\) we have
+\[
+\begin{aligned}
+ Q(N)t(N)&<D(N)<(Q(N)+1)t(N),\\
+ Q(N-h)t(N-h)&\le D(N-h)\le(Q(N-h)+1)t(N-h).
+\end{aligned}
+\]
+For \(N<300\) these are the integer comparisons in \code{small\_checks}.
+For \(N\ge300\) they follow from \(t(N-h)>|R|\) and the residue bounds.
+On specializing \(Q(N-h)+e\) centers to \(L\), the internal tangents
+are independent or spanning by induction, since \(N-h\ge18\).
+Lemma~\ref{lem:one} gives the corresponding rank in the quotient.
+The total number of centers is \(Q(N)+e\), and the two required
+conditions on the restricted centers are open. This gives both orders
+in~\eqref{eq:critical}.
+\end{proof}
+
+
+\section{Hyperplane projections in higher degree}\label{sec:hyperplane}
+
+For \(k\ge4\) we project one letter at a time. The first projection
+replaces an outside tangent by a tangent of one lower degree and a space
+of extensions in the kernel. Two such projected tangents can be made
+to overlap. The amount of overlap will serve as an integer parameter
+in the dimension count.
+
+\subsection{Ambient spaces and the elementary projections}
+In the orthogonal case each hyperplane \(H\) is nondegenerate. In the
+alternating case successive spaces alternate between a nondegenerate
+space and an odd space \(W\oplus\CC f\) with radical \(\CC f\).
+In the latter space the planes missing the radical form an irreducible
+open orbit. They are graphs of linear maps to \(\CC f\) on isotropic
+planes of \(W\). The acting group contains \(\Sp(W)\), all shears
+\(W\to\CC f\), and scalings of \(f\). Varying the graph map shows that
+their span in degree \(i\) is
+\[
+        E_i(W\oplus\CC f)=P_i(W)\oplus f\wedge P_{i-1}(W).
+\]
+The next hyperplane is \(W\). Pairing with a plane missing the radical
+is still onto its dual, so~\eqref{eq:dimensions} applies to the graph
+orbit as well.
+
+For each cut we use the coefficient of a letter \(e\) outside \(H\).
+In all degrees used below this gives an exact sequence
+\begin{equation}\label{eq:hyperplane}
+ 0\longrightarrow E_i(H)\longrightarrow E_i(V)
+ \xrightarrow{\ \pi\ } E_{i-1}(H)\longrightarrow0 .
+\end{equation}
+For an alternating form, the coefficient of \(e\) in the contraction
+of a primitive vector shows that its image is primitive. The kernel
+is the primitive space on \(H\) and the dimensions add by Pascal's
+identity. The component without \(e\) need only be primitive when the
+vector belongs to the kernel. At an orthogonal middle degree we keep
+the full exterior power, as explained in Section~\ref{sec:middle}.
+
+The stabilizer of \(H\) induces the group needed on each side. In the
+orthogonal case it contains \(\SO(H)\) fixing the normal. An isometry
+of an alternating hyperplane with radical extends by completing the
+missing partner of the radical with its prescribed pairings. In an odd
+parent, an isometry of the even summand extends by fixing the radical.
+A common isometry of a configuration therefore allows a general
+translate of its whole projected block.
+
+For an isotropic \(i\)-plane \(U\) let \(R(U)=\Lambda^{i-1}U\) be its
+cofactor space. For an isotropic \((i-1)\)-plane \(J\) put
+\begin{equation}\label{eq:cone}
+ C(J)=
+ \begin{cases}
+ [J]\wedge(J^\perp\cap z^\perp),&s=0,\\
+ [J]\wedge J^\perp,&s=1 .
+ \end{cases}
+\end{equation}
+Here \(z\) represents a general nonisotropic direction of \(J^\perp/J\).
+We call \(C(J)\) an extension space, or cone, of width
+\(\dim V-2i+1+s\). In the following table \(g=\dim V-2i+s\), and
+the last two rows refer to a cofactor space on an \((i+1)\)-plane.
+A line means a one-dimensional space of exterior vectors.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+ \text{Input in degree }i &\text{Kernel in degree }i&
+                                  \text{Image in degree }i-1\\
+\midrule
+ T(U),\ U\subset H & T_H(U)& R(U)\\
+ T(U),\ U\not\subset H & C_H(U\cap H)\ \ (\text{width }g)&T_H(U\cap H)\\
+ C(J),\ J\subset H & C_H(J)\ \ (\text{width }g)&\CC[J]\\
+ C(J),\ J\not\subset H&0&\text{a block of width }g+1\\
+ R(U),\ U\subset H & R(U)&0\\
+ R(U),\ U\not\subset H&\CC[U\cap H]&R(U\cap H)\\
+\bottomrule
+\end{array}
+\]
+
+For an inside tangent the coefficients of \(e\) in the replacement
+vectors are arbitrary, since the remaining constraints can be solved
+in \(H\) by~\eqref{eq:tangent}. For an outside tangent write
+\(U=J+\langle e+x\rangle\), \(J=U\cap H\). The projected point is
+\([J]\). The equations for \(x\) consist of the independent pairings
+with \(J\) and, orthogonally, one norm equation. In this case we choose
+\(e\perp H\) of norm one and \(x\) of norm \(-1\) modulo \(J\).
+Every infinitesimal variation of \(J\) lifts. With \(J\) and the scale
+fixed, the variations of \(x\) give exactly~\eqref{eq:cone} on \(H\),
+with \(z=x\) in the orthogonal case. If the parent radical is the
+outside letter, \(x\) is chosen nonzero modulo \(J\). In each instance
+the resulting flag parameters are general in the indicated family.
+For an inside cone the extending vector supplies the outside coefficient,
+and the projected orthogonal constraint can be chosen nonisotropic.
+For an outside base its extending vector has a representative in \(H\)
+modulo the base, making the projection injective. Omitting frame letters
+gives the last two rows.
+
+\subsection{Transferring one dimension}\label{sec:one-move}
+
+Two inside cofactor spaces on \((i+1)\)-planes meeting in an \(i\)-plane
+have precisely its top wedge in common. An isotropic motion of one
+shared vector in the second plane can have nonzero outside coefficient
+by the inside tangent calculation. Subtracting the two common columns
+and dividing by the motion parameter gives, in the limit, a nonzero
+omission in the image. All other columns retain their original limits.
+The kernel block has width \(2i+1\), and the image acquires one line.
+When the two inside planes are maximal orthogonal planes they can be
+chosen in opposite components. For a degenerate alternating hyperplane
+we choose the planes in its even part and solve the pairing equations
+there. The uses of this move leave room for both planes.
+
+In the opposite direction, two outside cones can give a line to the
+kernel. Let \(L\subset H\) be an isotropic \((i-1)\)-plane with distinct
+hyperplanes \(L_1,L_2\). The bases are
+\(L_a+\langle e+x_a\rangle\), with \(e+x_a\perp L\).
+Orthogonally we choose opposite \(x_1=-x_2\) of norm \(-1\) in
+\(L^\perp_H/L\) and a nonisotropic extra constraint perpendicular to
+\(L\) and \(x_1\). The quotient has dimension at least two. In the
+alternating case \(L\) lies in the nondegenerate part perpendicular to
+\(e\), and \(x_2=2x_1\) with \(x_1\) in that part, perpendicular to
+\(L\) and nonzero modulo \(L\). The bases miss the parent radical when
+there is one.
+
+The images share \([L]\) and nothing more, since every common vector
+is divisible by both \([L_1]\) and \([L_2]\). The difference of the two
+lifts is \([L]\wedge(x_1-x_2)\). Its plane is isotropic and misses any
+radical in the alternating case. In the orthogonal case its restricted
+form has rank one, since \(x_1-x_2\) has norm \(-4\). The image is a
+single block of width \(2(g+1)-1\). The kernel line has a spanning orbit
+in an irreducible space. Section~\ref{sec:middle} deals with the middle
+orthogonal target. Different pairs move independently, whereas the
+members of each pair move together.
+
+\subsection{Groups of outside tangents at the first cut}\label{sec:groups}
+For an original format fix throughout the first two cuts
+\begin{equation}\label{eq:indices}
+       n=N-1,\quad m=N-2,\quad j=k-1,\quad g=N-2k+s .
+\end{equation}
+The first hyperplane \(H\) has dimension \(n\) and contains the next
+nondegenerate space of dimension \(m\).
+
+\begin{lemma}\label{lem:groups}
+For each entry \((b,\alpha)\) in the following table, \(b\) outside
+tangents can be specialized to give a group \(G\) of width
+\(bt_s(n,j)-\alpha\) in the image and a group \(W_0\) of width
+\(bg+\alpha\) in the kernel.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+ s&\text{Condition}&(b,\alpha)\\
+\midrule
+ 0&\text{all}&(2,1)\\
+ 1&\text{all}&(2,3)\\
+ 0,1&N\ge2k+4&(2,4)\\
+ 1&N=2k+2,\ k\ge5&(3,8)\\
+\bottomrule
+\end{array}
+\]
+On cutting the image, \(G\) can give an internal group of width
+\(bt_s(m,j)-\alpha\) and a cofactor group of width \(bj\). On cutting
+the kernel, \(W_0\) can project injectively as a single block.
+\end{lemma}
+
+\begin{proof}
+For a pair the intersections with \(H\) are \(J+U_1,J+U_2\) in the
+\(m\)-space, with \(\dim J=j-2\) and \(U_1,U_2\) disjoint two-planes.
+The one-replacement description puts every common tangent vector in
+\([J]\wedge U_1\wedge U_2\). If the sum is totally isotropic, all four
+coordinates occur. Otherwise we make the two planes mutually dual,
+orthogonal to \(J\). Under \(U_2=U_1^*\) the mixed tensors identify
+with endomorphisms of \(U_1\). In the alternating case the derivative
+of the pairing of the two frame letters is the trace of this mixed
+tensor. In the symmetric case the two diagonal pairing equations and
+the off-diagonal equation leave scalar endomorphisms. More explicitly,
+in dual bases a variation of the two letters by the dual letters is a
+matrix \(A\) satisfying \(A^{\mathsf t}=A\) for \(s=1\) and
+\(A^{\mathsf t}=-A\) for \(s=0\). Passing from the replacements to
+the wedge multiplies by the alternating two-by-two matrix. At the other
+center transposition gives the same subspace. Hence the common
+dimensions are three and one.
+
+We lift by \(e+x_a\) perpendicular to the sum of the bases. Opposite
+norm \(-1\) directions work orthogonally, with the totally isotropic
+choice used only for \(N\ge2k+4\). For \(s=1\) the choices are \(0,f\)
+for \(x_1,x_2\), where \(f\) is the radical letter of \(H\). Common
+replacements lift with \(e+x_a\) fixed. Their differences are the
+common columns wedged with \(x_1-x_2\). All \(\alpha\) differences are
+independent modulo the cones, since they involve one letter from each
+two-plane and a new letter, while a cone contains both letters from one
+two-plane. The cones themselves are disjoint by divisibility.
+
+For the triple let \(s=1\), \(m=2k\), and write \(e_i,f_i\) for
+hyperbolic pairs in the \(m\)-space. The first \(j\) letters \(e_i\)
+give the initial plane. In two more planes we switch the letters in
+positions \(1,2\) and \(1,3\), respectively, to their partners.
+On the first \(j\) pairs the tangent has the center wedge, the individual
+switches and, for each two omitted positions \(a,b\), the other
+letters times
+\[
+                        e_a\wedge f_a-e_b\wedge f_b .
+\]
+This follows directly from~\eqref{eq:tangent}, with signs of the dual
+partners adjusted after a switch. Equal torus weights here give identical
+lines. Each pair of tangents shares two individual switches and one
+two-omission line. Only the wedge with switch \(1\) is common to all
+three. Replacements by letters outside these pairs have distinct
+omissions. The loss is therefore \(3\cdot3-1=8\).
+
+The three lifts are \(e,e+f,e+e_k\). For each repeated line the
+differences are that line wedged with differences of lift vectors,
+with two independent differences at the triple occurrence. Projection
+onto the coefficients of \(f\) and \(e_k\) detects these repeated
+lines, which are independent of the three center wedges. In these
+coefficients the cones give only the center wedges. The cones are
+independent because each two bases differ in two letters. Thus all
+eight dimensions are recovered.
+
+In the image all bases lie in the \(m\)-space, with the same internal
+loss. Their cofactor spaces are independent since the bases differ in
+two letters. In the kernel all columns have a common isotropic factor,
+a letter of \(J\) for a pair or one of the \(j-3\) unswitched letters
+for a triple. An isometry can move this letter outside the next
+hyperplane, using a shear along the radical if necessary. Projection
+is injective on wedges divisible by an outside letter. The two
+specializations prove separate open conditions as in
+Section~\ref{sec:opens}.
+\end{proof}
+
+\subsection{Insertion in an odd alternating space}\label{sec:odd}
+For \(W\oplus\CC f\) in degree \(j\), the only proper nonzero invariant
+subspace is
+\[
+                  F_0=f\wedge P_{j-1}(W).
+\]
+Scaling \(f\) separates the two irreducible summands, and a shear sends
+a highest wedge in \(P_j(W)\) to a graph wedge with nonzero radical
+component. Thus the orbit of any isotropic wedge missing the radical
+spans. In the proof of Lemma~\ref{lem:insert}, stationarity would now
+produce an invariant subspace meeting the incoming block nontrivially.
+The original bounds consequently hold for an incoming block disjoint
+from \(F_0\), including a cofactor space on a plane missing the radical.
+
+The initial portion of the lists to be tested in such an odd space
+consists of tangents and single or paired images of outside cones.
+The \(W_0\) groups occur only at a nondegenerate target. A single
+image misses \(F_0\) because the extending vector must be perpendicular
+to \(e+x\), whereas \(f\) is not. For a pair, after forgetting \(f\)
+the two images still meet only in \([L]\) by divisibility, since \(L\)
+was chosen in the even part. A tangent loses \(j\) dimensions on
+forgetting \(f\), from variations of the graph map.
+
+Write \(F=\dim F_0\), let \(M\) bound the widths in this initial list,
+let \(L_*\) bound the sum of the individual losses on projection to
+\(P_j(W)\), and write \(G_*\) for the odd target dimension minus its
+load. The following two tests suffice for the applications.
+
+\begin{lemma}\label{lem:odd}
+The insertion estimates apply throughout the initial list if
+\(L_*+Mj<F\) and either
+\begin{equation}\label{eq:odd}
+ G_*\ge F+2M^2
+ \quad\text{or}\quad
+ G_*\ge2M^2\ \text{ and }\ L_*+Mj+M^2<F .
+\end{equation}
+Alternatively, suppose that \(v\) tangents come first, that their
+projections are independent, and that \(vj+(j-1)^2\le F\).
+Then the tangents are independent and the subsequent blocks disjoint
+from \(F_0\) admit the insertion estimates.
+\end{lemma}
+\begin{proof}
+During the replacement argument at most \(M\) auxiliary additions
+increase the load by at most \(M^2\) and the projected loss by at most
+\(Mj\). For the actual load \(p\) and loss \(\ell\) at any such stage,
+the projected rank is at least
+\[
+           \min\{p-\ell,\ \dim P_j(W)-M^2\}.
+\]
+Indeed, if an insertion first fails to be independent, the preceding
+codimension is at most \(M(M-1)\) by Lemma~\ref{lem:insert}. Under the
+first alternative in~\eqref{eq:odd} the projected list is direct.
+Under the second both terms in the minimum exceed \(p-F\).
+In either case containing \(F_0\) would force rank greater than \(p\).
+This excludes the only possible invariant obstruction.
+
+For the other test, the individual tangent kernels are cofactor spaces
+of width \(j\) in \(F_0\). Before the last insertion their codimension
+is at least \((j-1)^2+j\), sufficient by Lemma~\ref{lem:insert}.
+The conditions on the tangent projections and on these kernels hold
+on intersecting open sets of the same planes. The remaining claim
+follows from disjointness from \(F_0\).
+\end{proof}
+
+
+\section{Balancing the hyperplane cuts}\label{sec:counts}
+
+We first describe the integer choices underlying the reduction, then
+give estimates which make the choices uniform outside a finite range.
+Throughout this section \(k\ge4\), \(r\) is one of~\eqref{eq:critical},
+\(D,t\) suppress the subscript \(s\), and \(n,m,j,g\) initially have
+the values in~\eqref{eq:indices}. We write \(E=rt(N,k)-D(N,k)\) for
+the signed excess. Thus \(|E|<t(N,k)\).
+
+\subsection{The first projection}
+If \(u\) centers are outside and \(x=r-u\) inside, the image starts
+with load \(ut(n,j)+kx\). Each group in Lemma~\ref{lem:groups}
+decreases this by \(\alpha\) and increases the kernel load by the
+same amount. This leads to
+\begin{equation}\label{eq:root}
+\begin{aligned}
+ B&=D(n,j),& q&=t(n,j)-k,\\
+ u&=\ceil{\frac{B-kr+14s}{q}},&
+ \delta&=kr+qu-B,\qquad x=r-u .
+\end{aligned}
+\end{equation}
+Here \(q>0\) is required. The target loss is \(\delta\). For \(s=0\)
+we use as many fours as possible and then ones, using only ones if
+\(N<2k+4\). For \(s=1,\ N\ge2k+4\), we use \(a=(-\delta)\bmod4\)
+threes and \((\delta-3a)/4\) fours. When \(s=1,\ N=2k+2,\ k\ge5\),
+we use \(b'=(-\delta)\bmod3\) eights and \((\delta-8b')/3\) threes.
+The offset \(14\) guarantees nonnegative counts in these two residue
+calculations. This procedure omits the case \(s=1,\ k=4,\ N=10\),
+which has a direct certificate.
+
+Let \(c\) be \(u\) minus the number of grouped centers. We require
+\(c,x\ge0\). The image then has load \(B\), and the kernel has load
+\(D(n,k)+E\). We can certify the two lists by separate choices of
+positions at the next projection.
+
+\subsection{Cutting the image}\label{sec:splitS}
+Of the \(c\) ungrouped tangents let \(w\) be outside. Of the \(x\)
+cofactor spaces let \(z\) be outside and arrange \(2l\) of the others
+in pairs as in Section~\ref{sec:one-move}. The projected load is
+\(uj+w(t(m,j-1)-j)+jz+l\), so the exact balance condition is
+\begin{equation}\label{eq:splitS}
+ Q_*w+jz+l=C_*,\qquad
+ C_*=D(m,j-1)-uj,\quad Q_*=t(m,j-1)-j .
+\end{equation}
+For clarity, the lists below give multiplicity followed by width.
+There is one entry in the final row for each group of type
+\((b,\alpha)\).
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+ \text{Source}&\text{Degree }j\text{ kernel}&
+                         \text{Degree }j-1\text{ image}\\
+\midrule
+ \text{Inside tangents}&(c-w,t(m,j))&(c-w,j)\\
+ \text{Outside tangents}&(w,g+1)&(w,t(m,j-1))\\
+ \text{Inside cofactors}&(x-z-2l,k)&\text{--}\\
+ \text{Cofactor pairs}&(l,2k-1)&(l,1)\\
+ \text{Outside cofactors}&(z,1)&(z,j)\\
+ \text{Group}&(1,bt(m,j)-\alpha)&(1,bj)\\
+\bottomrule
+\end{array}
+\]
+Both lists have load equal to their dimension. We require nonnegative
+multiplicities and test both by Lemma~\ref{lem:insert}. The improved
+bound for inserting ordinary tangents on the left applies because all
+preceding larger blocks there are groups of tangents.
+
+A useful choice when \(Q_*>0\) is the nearest integer to
+\((C_*-\floor{jx/3}-\floor{x/6})/Q_*\), clipped to \([0,c]\), for
+\(w\). With \(l_0=\min(\floor{x/6},\floor{C_*/4})\), we put
+\[
+ z=\floor{(C_*-Q_*w-l_0)/j},\qquad l=C_*-Q_*w-jz .
+\]
+The finite search also tries other targets. Only the equality,
+availability of the entries and the insertion bounds matter.
+
+\subsection{Descent in the kernel}\label{sec:splitA}
+Now \(n\) denotes the current dimension, \(m=n-1\), and
+\(g=n-2k+1+s\) is the width of a degree-\(k\) cone. The list contains
+\(a\) tangents, \(c\) cones and \(f\) separately moving lines, and on
+the first step only the groups \(W_0\) of Lemma~\ref{lem:groups}.
+Initially \(a=x,\ f=0\). We place \(v\) tangents outside, keep \(y\)
+cones inside and pair \(2p\) of the outside cones. The existing lines
+stay inside, and the groups \(W_0\) go entirely to the image. The
+rank-one orthogonal lines can be retained in a smaller space by choosing
+their nonisotropic extension there. In the alternating case we choose
+the planes away from the radical.
+
+The continuing kernel retains the entire excess \(E\), so its balance is
+\begin{equation}\label{eq:splitA}
+      (a-v)t(m,k)+(v+y)(g-1)+f+p=D(m,k)+E.
+\end{equation}
+The degree-\(j\) image has load \(D(m,j)\). Its entries are
+\[
+ (v,t(m,j)),\quad (a-v,k),\quad (y,1),\quad
+ (c-y-2p,g),\quad(p,2g-1)
+\]
+and each initial \(W_0\) as one block. The first, fourth and fifth
+entries, together with any \(W_0\), form the initial list of
+Section~\ref{sec:odd}. At an odd alternating target the check uses
+\(F=D_1(m-1,j-1)\) and the conservative loss bound
+\(jv+(c-y-2p)+3p\). In the alternative tangent test of
+Lemma~\ref{lem:odd}, the even projections are independent by
+Proposition~\ref{prop:cubic} for \(j=3\) or by the single-orbit
+estimate otherwise. The alternative is used only when the tangents
+precede the other blocks.
+
+For integer targets \(y_*,p_*\), define
+\[
+ V_*=D(m,k)+E-at(m,k)-f,\qquad Q=t(m,k)-g+1 .
+\]
+For \(Q>0\), an integral solution of~\eqref{eq:splitA} is given by
+\begin{equation}\label{eq:round}
+\begin{aligned}
+ v&=\max\left(0,\floor{\frac{(g-1)y_*+p_*-V_*}{Q}+\frac12}\right),\\
+ y&=\floor{\frac{V_*+vQ-p_*}{g-1}},\qquad
+ p=V_*+vQ-(g-1)y .
+\end{aligned}
+\end{equation}
+We generally use \(y_*=\floor{c/3},\ p_*=\floor{c/6}\). The search
+requires \(0\le v\le a,\ y,p\ge0,\ y+2p\le c\) and the indicated
+image rank. The next triple is
+\[
+                   (a,c,f)\longmapsto(a-v,v+y,f+p).
+\]
+At a nondegenerate kernel with irreducible target we may stop when
+the tangents and cones pass the independence test and the new line count
+is at least \(\max(0,E)\). The lines restore the required rank. Each
+further step decreases the vector dimension by one.
+
+\subsection{The middle orthogonal kernel}\label{sec:middle}
+A descent can reach dimension \(2k\) in degree \(k\) in the orthogonal
+case. The kernel of~\eqref{eq:hyperplane} is then all of
+\(\Lambda^k\CC^{2k}\). Its two irreducible Hodge summands for
+\(\SO(2k)\) have equal dimension. The two components of maximal
+isotropic planes have their wedges and tangents in the respective
+summands. This follows by applying the Hodge operator to a maximal
+coordinate wedge and using a determinant-minus-one isometry to
+interchange the summands~\cite{FH}.
+
+Before specialization the inside centers move on the irreducible
+\(\OG(k,2k+1)\). We assign \(a'=a-v\) of them as evenly as possible
+to the two components. With \(t_*=t_0(2k,k)\), independence in both
+summands follows from
+\begin{equation}\label{eq:middle}
+ \frac12\binom{2k}{k}
+       -\bigl(\ceil{a'/2}-1\bigr)t_*>\frac{t_*(t_*-1)}2 .
+\end{equation}
+The image cofactors may consequently have two orbit types. Requiring
+\(v>0\) places a tangent of width \(t_0(2k,k-1)=k(k+1)/2\) ahead of
+both batches. The same general insertion bound applies to each batch
+of width \(k\), so testing their combined count suffices. In
+Section~\ref{sec:splitS} unpaired internal maximal cofactor bases may
+all be chosen in one component and a pair may use both.
+
+The other kernel blocks are lines. Indeed \(J^\perp/J\) has dimension
+two for a \((k-1)\)-plane \(J\), and a cone line has the form
+\([J]\wedge w\) for a nonisotropic class of \(w\). The line from
+a pair of outside cones has the same type. Its orbit closure contains
+both maximal extensions of \(J\), by approaching the two null directions.
+Varying \(J\) spans both Hodge summands. Hence these lines can be added
+independently up to capacity.
+
+\begin{example}
+At the upper critical order \(9798\) of \(\OG(10,22)\), the last
+kernel has \(3929\) tangents of width \(46\), \(3445\) cone lines and
+\(599\) other lines. Its load is \(184\,778=\binom{20}{10}+22\).
+Allocating \(1965\) and \(1964\) tangents leaves a margin
+\[
+                  92\,378-1964\cdot46-46\cdot45/2=999
+\]
+in~\eqref{eq:middle} for the larger list.
+\end{example}
+
+\subsection{Two cuts for large degrees or dimensions}\label{sec:large}
+\begin{proposition}\label{prop:large}
+If \(k\ge50\), or if \(6\le k<50\) and \(N\ge10\,000\), then both
+critical orders have maximal rank.
+\end{proposition}
+\begin{proof}
+Write \(h=t(N,k)\). In these ranges
+\begin{equation}\label{eq:many}
+                        r\ge1000kN^3.
+\end{equation}
+Indeed \(h\le kN\). For \(k\ge50\) the primitive fraction of
+\(\binom Nk\) is at least \(1/k\), and comparison with the central
+binomial coefficient gives
+\[
+ \binom Nk\ge (N/(2k))^k\,4^k/(2k+1).
+\]
+After division by \(k^2N\) and subtraction of one this implies
+\eqref{eq:many} already at \(N=2k,\ k=50\). The ratio to the required
+power of \(N\) increases with \(N\), and at \(N=2k\) the factor \(4^k\)
+grows faster than the remaining polynomial factors. In the second range
+the primitive fraction exceeds \(0.99\). For \(k=6\) we have
+\(\binom N6\ge0.99N^6/720\), and for \(7\le k<50\) we can use
+\(\binom N7\ge0.99N^7/5040\).
+
+\smallskip\noindent\emph{The first count.}
+At the first two cuts
+\[
+ q=h-N+k-s,\qquad Q_*=h-2N+3k-2s,\qquad Q=h-N-s+1 .
+\]
+By~\eqref{eq:dimensions} the adjacent dimension ratio is
+\begin{equation}\label{eq:ratio}
+ \frac{D_s(d-1,i-1)}{D_s(d,i)}
+ =\begin{cases}
+ i/d,&s=0,\\[2pt]
+ \dfrac{i}{d+1}\dfrac{d-2i+3}{d-2i+2},&s=1 .
+ \end{cases}
+\end{equation}
+Here are convenient bounds, obtained by substituting \(N\ge2k+2\)
+in the first row and \(k\le49,\ N\ge10\,000\) in the second.
+The first three numerical columns are lower bounds and the last is an
+upper bound.
+\[
+\begin{array}{@{}lrrrr@{}}
+\toprule
+ &h/(kN)&q/(kN)&Q_* /(kN)&\max(h/q,q/Q_*,h/Q)\\
+\midrule
+ k\ge50&0.25&0.23&0.21&1.10\\
+ 6\le k<50&0.99&0.80&0.65&1.27\\
+\bottomrule
+\end{array}
+\]
+We claim
+\begin{equation}\label{eq:largecounts}
+\begin{aligned}
+ 0.90kr/N&\le u\le1.40kr/N,& x&\ge0.30r,& 0.99u&\le c\le u,\\
+ 0.12 k^2u&\le C_*,& C_*/Q_*&<0.80u .
+\end{aligned}
+\end{equation}
+For the first ratio in~\eqref{eq:ratio} with \((d,i)=(N,k)\)
+the multiplier on \(k/N\) lies between \(1\) and \(1.25\).
+Substitution of \(D=rh-E\) into \(qu=B-kr+\delta\) gives
+\[
+ \frac{h-N-h/r}{q}\le\frac{uN}{kr}
+ \le\frac{1.25h(1+1/r)}q+\frac{N(q+14)}{krq}.
+\]
+In the smaller degrees the multiplier is at most \(1.001\) for all
+three applications of~\eqref{eq:ratio}. Using \(h-N=q-k+s\)
+and~\eqref{eq:many} gives the asserted bounds on \(u,x\). At most
+\(2\delta<2(q+14)\) centers are grouped. For \(C_*\) the next
+multiplier is at most \(1.20\), and \(kr\ge\delta\), whence
+\[
+ j(q/n-1)\le C_*/u\le 1.20(j/n)(q+kr/u)-j .
+\]
+For \(k\ge50\), \(kr/(qu)\le1/(0.90\cdot0.23k)\) and \(j/n<1/2\).
+In the other range \(j/n<0.005\). The table now
+gives~\eqref{eq:largecounts}.
+
+\smallskip\noindent\emph{Cut of the image.}
+With the choice after~\eqref{eq:splitS}, the upper endpoint for \(w\)
+never binds. If \(w>0\), then \(C_*/4\ge x/6\) and rounding gives
+\[
+ |z-x/3|\le Q_*/j+3,\qquad |l-x/6|\le j+2 .
+\]
+If \(w=0\), then \(C_*\le jx/3+x/6+Q_*\),
+\(z\ge3C_*/(4j)-1\), and \(l\) differs from
+\(\min(x/6,C_*/4)\) by at most \(j+1\).
+In this latter case \(z\le x/3+x/(6j)+Q_*/j\) and
+\(2l\le x/3+2j+2\). Together with~\eqref{eq:many}
+and~\eqref{eq:largecounts} these bounds imply
+\[
+                 x-z-2l\ge0,\qquad \min(z,l)\ge0.02kr/N .
+\]
+
+\smallskip\noindent\emph{Cut of the kernel.}
+On the first step of~\eqref{eq:splitA} we have
+\[
+ V_*=kx+ug+\delta-D(m,j),\qquad
+ D(n,k)=(h-k)x+ug+\delta-E .
+\]
+The ratio \(D(m,j)/D(n,k)\) lies between \(k/N\) and \(4k/(3N)\).
+The numerator \((g-1)y_*+p_*-V_*\) in~\eqref{eq:round} is positive
+and below \(0.85Qx\). For positivity it suffices to discard the targets
+and use \(ug\le1.40kr,\ x\ge0.30r,\ h\ge kN/4\) for \(k\ge50\).
+For smaller degrees \(x\ge0.99r,\ h\ge0.99kN\) suffice.
+For the upper bound the targets contribute at most \(ug\) and
+\((ug+\delta+|E|)/x\le5k\). Thus for \(k\ge50\) the ratio to \(Qx\)
+is bounded by
+\[
+ \frac{4k}{3N}\frac hQ\left(1+\frac{4k}h\right)
+ \le \frac23\cdot1.10\left(1+\frac{16}{102}\right)<0.85 .
+\]
+For the remaining degrees \(k/N<0.005,\ h/Q\le1.27\).
+Hence \(0<v\le x\), and rounding yields
+\[
+        |y-c/3|\le Q/(g-1)+3,\qquad |p-c/6|\le g+1 .
+\]
+In particular \(c-y-2p\ge0\) and \(y,p\ge0.10u\).
+
+All four targets after two cuts are nondegenerate. The blocks have
+width at most \(3kN\), and each list has at least \(0.02kr/N\) lines.
+Even after subtraction of \(|E|\), this exceeds \((3kN)^2\)
+by~\eqref{eq:many}. Lemma~\ref{lem:insert} proves independence before
+adding the lines. In the middle orthogonal kernel, half this available
+dimension already suffices in~\eqref{eq:middle}, since \(t_*\le kN\)
+and \(v>0\). Restoring the lines proves the proposition.
+\end{proof}
+
+
+\subsection{Degrees four and five with many coordinates}\label{sec:small-uniform}
+\begin{proposition}\label{prop:small-uniform}
+If \(k\in\{4,5\}\) and \(N\ge4000\), both critical orders have
+maximal rank.
+\end{proposition}
+\begin{proof}
+For \(k=4\) one application of~\eqref{eq:splitA} need not leave the
+quadratic margin needed for the last cone insertion. We accumulate
+lines by continuing that descent for \(1401\) steps. The final
+dimension \(N-1402\) is even in the alternating case. Write
+\(X_d=d^{k-2}/k!\).
+
+\smallskip\noindent\emph{Initial bounds.}
+The first projection gives
+\begin{equation}\label{eq:low-start}
+\begin{aligned}
+ 0.98X_N&\le u\le1.02X_N,&
+ 0.95X_N&\le c\le1.02X_N,\\
+ 0.98NX_N/k&\le x\le1.02NX_N/k,&
+ 7X_N&\le C_*\le18X_N .
+\end{aligned}
+\end{equation}
+We give details on the numerical margins. For \(i\le5\),
+\[
+ 1-\frac{i(i-1)}{2d}\le \frac{i!\binom di}{d^i}\le1,\qquad
+ \frac{\binom d{i-2}}{\binom di}
+        =\frac{i(i-1)}{(d-i+1)(d-i+2)} .
+\]
+In particular \(D(N,k)/(N^2X_N)\) and
+\(D(N-1,j)/(kNX_N)\) lie in \([0.997,1]\), while
+\(h/(kN),q/(jN)\in[0.996,1]\), with \(h=t(N,k)\).
+Substitution in \(r=(D(N,k)+E)/h\) and
+\(qu=D(N-1,j)-kr+\delta\), using \(0\le\delta<q+14\),
+gives the displayed \(u,x\) bounds. Only pairs occur, with at most
+\(\delta/2+6\) grouped centers, giving the bound on \(c\).
+Finally \(D(N-2,k-2)/X_N\) lies between \(0.996k(k-1)\)
+and \(k(k-1)\), giving the bounds on \(C_*\).
+
+In~\eqref{eq:splitS} we set \(w=0\) and choose \(l\) within \(j\)
+of \(C_*/4\) to make \(z\) integral. Then \(x-z-2l>0\).
+On the right the largest width is \(2j\), with \(l\) lines giving
+more than its square as margin. On the left the tangent groups and
+tangents leave at least \(0.94NX_N\) dimensions owing to the remaining
+cofactors, their pairs and the lines. This exceeds \((2jN)^2\).
+For the remaining nonlines of width at most \(2k-1\), the \(z\ge X_N\)
+lines cover the insertion bound with preceding width \(2jN\).
+
+\smallskip\noindent\emph{Maintaining the descent.}
+At current dimension \(d=n\), put \(X=X_d\), \(g=d-2k+1+s\).
+We maintain
+\begin{equation}\label{eq:low-maintain}
+ 0.65X\le c\le1.50X,\qquad 0\le f\le2000X,\qquad
+ 0.99dX/k\le a\le1.01dX/k .
+\end{equation}
+All dimensions are at least \(2598\). The cone bound holds initially
+by~\eqref{eq:low-start}. Given that bound, the line bound follows from
+\(p\le0.26X_d\) at the preceding steps and
+\(1401\cdot0.26(4000/2598)^3<2000\). For the tangent bound the exact
+load equation is
+\[
+            at(d,k)=D(d,k)+E-cg-f-W_* ,
+\]
+where \(W_*\) is the total width of the carried groups. It vanishes
+after the first step, and initially
+\(W_*\le(\delta/2+6)g+\delta\le0.03dX\). The same falling factorial
+bounds give \(D(d,k)/(d^2X)\in[0.995,1]\) and
+\(t(d,k)/(kd)\in[0.996,1]\), proving the last inequality
+of~\eqref{eq:low-maintain}.
+
+For the next step the numerator in~\eqref{eq:round} is
+\[
+ D(d-1,j)-ka-cg-W_*+(g-1)\floor{c/3}+\floor{c/6}.
+\]
+We have \(D(d-1,j)/(kdX)\in[0.995,1]\),
+\(0.996jd\le Q\le jd\), and \(0.996d\le g-1\le d\).
+In units of \(dX\) the numerator lies between
+\(0.995k-1.01-1.01-0.03\) and \(k-0.99-0.42\), by
+\eqref{eq:low-maintain}. Division and rounding give
+\(0.62X\le v\le0.93X\). The errors for \(y,p\) relative to \(c/3,c/6\)
+are at most \(Q/(g-1)+3\) and \(g+1\), respectively. Since
+\(d/X\le24/d\), we obtain
+\[
+\begin{gathered}
+ y\ge0.20X,\qquad 0.09X\le p\le0.26X,\qquad c-y-2p\ge0,\\
+                 0.65X_{d-1}\le v+y\le1.50X_{d-1}.
+\end{gathered}
+\]
+This proves the induction and the availability of all entries.
+
+\smallskip\noindent\emph{Image and terminal ranks.}
+The initial image blocks have width at most \(M=4d+8\) and leave
+at least \(0.97dX\) dimensions from the cofactors alone. This exceeds
+\(M^2\), and \(0.20X\) lines suffice for the subsequent
+\((k-1)M\) margin. In an odd target \(11X\le F\le21X\)
+by~\eqref{eq:dimensions}. The loss bound
+\(jv+(c-y-2p)+3p+Mj\) is less than \(10X\) and
+\(0.97dX>21X+2M^2\), as required by Lemma~\ref{lem:odd}.
+
+In the final dimension \(d=N-1402\), at least
+\(1401\cdot0.09X_d\) lines have accumulated. Even after subtraction of
+\(|E|<kN\) this exceeds \(kd^2\), sufficient for inserting the cones
+after the tangents. The cones in turn leave more than \((kd)^2\)
+dimensions for tangent independence, since
+\(0.65X_d(d-2k+1+s)>(kd)^2\). The lines complete the rank.
+\end{proof}
+
+\section{The finite range and the quartic construction}\label{sec:quartic}
+
+The remaining formats have \(4\le k<50\) and \(N\) below the thresholds
+of Propositions~\ref{prop:large} and~\ref{prop:small-uniform}. In
+degree four there are cases where the insertion margin is too small
+for separate groups of two or three tangents. A group of cubic centers
+sharing a line can be removed in a single projection. This gives a
+larger choice of losses at the first cut.
+
+For example, at \(\OG(4,120)\), \(r=18\,054\), the choice \(u=599\)
+requires loss
+\[
+      4\cdot18\,054+339\cdot599-273\,819=1458 .
+\]
+Groups of sizes \(22,18,6\) give \(858+558+42=1458\).
+We prove the dimension calculation and then explain how to handle
+the two resulting lists. The additional procedure is used only for
+\(49\le N<310\).
+
+\subsection{Cubic centers with a common line}\label{sec:common}
+Let \(L\) be an isotropic line in a cubic ambient space \(H\).
+The centers \(L+U_i\), \(1\le i\le b\), have isotropic two-planes
+\(U_i\subset L^\perp\), independent modulo \(L\), with general pairings
+between different planes. Their sum modulo \(L\) is nondegenerate,
+and the data avoid the radical if present. We require \(b\ge4\) for
+\(s=0\), \(b\ge2\) for \(s=1\). The family is irreducible by first
+choosing \(L\), then the planes in its perpendicular quotient and
+passing to an open set. The odd alternating case also allows the
+graph description of Section~\ref{sec:hyperplane}.
+
+\begin{lemma}\label{lem:loss}
+In the dimensions used below, the sum of the \(b\) cubic tangents has
+dimension \(bt_s(\dim H,3)-\lambda_s(b)\), where
+\begin{equation}\label{eq:loss}
+ \lambda_s(b)=2b(b-1)-
+ \begin{cases}3b,&s=0,\\ b-1,&s=1.\end{cases}
+\end{equation}
+If \(L\) is outside a hyperplane \(K\) and the representatives \(U_i\)
+are inside it, the sum of the projected tangents is
+\begin{equation}\label{eq:quadratic}
+                  (U\wedge K)\cap E_2(K),\qquad U=\sum_i U_i .
+\end{equation}
+Here \(U\wedge K\) includes \(\Lambda^2 U\).
+\end{lemma}
+\begin{proof}
+We may prescribe general \(U_i\) in \(K\) and arrange \(L\perp U\).
+Orthogonally the \(K\)-part of a generator of \(L\) has norm \(-1\)
+in \(U^\perp\). In the alternating cases the perpendicularity equations
+are linear, and we choose a nonzero \(K\)-part if the parent is odd.
+The dimensions leave a nondegenerate complement of dimension at least
+four. The images are the quadratic tangents at the \(U_i\).
+
+For an alternating form each quadratic tangent is
+\((U_i\wedge K)\cap E_2(K)\), by dimension. A functional on
+\(\Lambda^2 K\) vanishing on these tangents restricts to a multiple
+of the form on each \(U_i\wedge K\). The multiples agree on the
+cross terms \(U_i\wedge U_j\), since their pairings are nonzero.
+This proves~\eqref{eq:quadratic}, including for odd \(K\).
+
+For the symmetric form a functional is given by a skew-adjoint
+endomorphism of \(K\). Annihilating the tangent at \(U_i\) says that
+the endomorphism preserves \(U_i\) and has trace zero there. Indeed
+testing the replacements into \(U_i^\perp\) gives preservation,
+and the remaining skew variation gives trace zero. If \(A_i\) denotes
+the restriction and \(B_{ij}\) the pairing matrix, then
+\[
+                  A_i^{\mathsf t}B_{ij}+B_{ij}A_j=0 .
+\]
+These equations alone have zero kernel for general pairings. For
+\(B_{1j}=I\) when \(j>1\), \(B_{23}=I\) and
+\(B_{24}=\operatorname{diag}(1,2)\), we obtain
+\(A_j=-A_1^{\mathsf t}\), with \(A_1\) skew and commuting with the
+diagonal matrix. Thus it is zero. Full rank is open in the
+off-diagonal Gram blocks. Nondegeneracy is another nonempty open,
+as seen by setting every off-diagonal block equal to \(I\).
+For an alternating form a nondegenerate total Gram matrix is obtained
+by pairing the planes in twos, first pairing the six letters of three
+planes across different planes when the count is odd. Such Gram data
+are realized by embedding their nondegenerate sum. In the orthogonal
+case the annihilator therefore vanishes on \(U\wedge K\), giving
+\eqref{eq:quadratic}.
+
+Putting \(d=\dim K\), the quotient by~\eqref{eq:quadratic} is
+\(\Lambda^2(K/U)\), since an alternating contraction can be corrected
+inside \(\Lambda^2 U\). The dimension in~\eqref{eq:quadratic} is
+\[
+ D_s(d,2)-\binom{d-2b}{2}=bt_s(d,2)-\lambda_s(b).
+\]
+The internal cones are disjoint by their distinct double factors
+\([U_i]\). To see that no further kernel directions arise, decompose
+\(K\) into the \(U_i\) and a complement. Every relation among the
+projected tangents consists of cross terms in \(U_i\wedge U_j\),
+opposite in their two occurrences. All entries lift by wedging with
+the same generator of \(L\), held fixed, since this generator is
+perpendicular to \(U\). Hence the relations lift to relations. This
+proves the loss formula.
+\end{proof}
+
+If instead the entire group is inside a hyperplane, its internal
+tangents have the same loss. The exterior coefficients are cofactor
+spaces of total width \(3b\), independent by the direct decomposition
+of the two-planes.
+
+\subsection{Recovering the loss in degree four}
+At the first quartic cut the cubic centers are lifted by the letters
+\[
+                    e+x_0+\tau_i u_0
+\]
+with distinct scalars \(\tau_i\). These letters are perpendicular to
+\(L+U\). Orthogonally \(x_0\) has norm \(-1\), and \(u_0\) is isotropic
+and perpendicular to \(x_0,L+U\). In the alternating case the
+pairings prescribe an affine system for \(x_0\) and \(u_0\perp L+U\).
+In both cases \(u_0\) lies outside \(L+U\). For several groups the
+bound \(2\sum_i b_i+20\le N\) leaves room for the choices. The
+orthogonal fibers in adapted coordinates are quadrics of nonzero norm
+and punctured null quadrics in the remaining nondegenerate spaces,
+with free radical coordinates. They are irreducible in the indicated
+dimensions. The alternating fibers are open subsets of affine spaces.
+These choices over a frame chart thus belong to a common irreducible
+family.
+
+A relation in Lemma~\ref{lem:loss} now gives a kernel vector.
+Its component in the \(i,j\) cross term is the original mixed
+two-vector wedged with the common generator and \(u_0\), multiplied
+by \(\tau_i-\tau_j\). The distinct scalars and the direct sum of the
+mixed two-vector spaces give injectivity. These vectors are independent
+modulo the cones, whose double factors are the individual \([U_i]\).
+The resulting kernel block for \(b\) centers has width
+\(b(N-8+s)+\lambda_s(b)\), and all its vectors are divisible by \(L\).
+
+The finite calculation \code{multi} considers at most four group sizes
+\(b_i\), possibly none. In the rest of this section \(b=\sum_i b_i\),
+\(\delta=\sum_i\lambda_s(b_i)\). At \(k=4\), with \(B,q,E\) as in
+Section~\ref{sec:counts}, we allow the image excess to vary within
+the interval specified by
+\begin{equation}\label{eq:surplus}
+ E_S=4r+qu-B-\delta,\qquad
+ \min(0,E)\le E_S\le\max(0,E).
+\end{equation}
+We choose the least integral \(u\) satisfying the lower inequality,
+checking \(b\le u\le r\) and the upper inequality. The kernel excess
+is \(E-E_S\). The reason for this interval is that it gives both
+excesses the same weak sign.
+
+
+\subsection{Successive projections of the cubic image}\label{sec:cluster}
+
+The calculation \code{cluster\_image} starts with \(V_0=u-b\) ordinary
+cubic tangents, \(R_0=x=r-u\) cofactors of width four and the indicated
+groups. At each projection it removes one group by
+\eqref{eq:quadratic}, keeping the other groups inside. With no groups
+there is one ordinary projection. Let \(Z_0\) count moving lines,
+\(G_0\) retained cones and \(L_0\) paired cofactor blocks of width seven,
+initially all zero.
+
+\paragraph{Extension spaces and lines.}
+In the new cubic dimension \(d\), the cone left by one removed center
+has width \(d-5+s\). We enlarge it to
+\begin{equation}\label{eq:enlarge}
+                  [U_i]\wedge U_i^\perp,\qquad \dim=d-4 .
+\end{equation}
+This removes the common orthogonal constraint and allows independently
+general two-planes. For each enlargement we temporarily delete \(1-s\)
+available lines. The load is unchanged. Reversing an enlargement of
+total width \(a\) can decrease the rank by at most \(a\). Restoring
+the \(a\) independently moving lines recovers that loss up to capacity,
+since their orbits span. This argument applies to either sign of
+\(E_S\). In the continuing list the remaining line count must still
+cover \(\max(0,E_S)\) after each payment.
+
+\paragraph{The quadratic dimension count.}
+At a step removing a group of size \(h\), the remaining quadratic
+capacity is \(B'=\binom{d-2h}2\) by Lemma~\ref{lem:loss}. With no
+group it is \(B'=D_s(d,2)\). For \(z\) outside cofactors and \(l\)
+additional quadratic lines the equation is
+\begin{equation}\label{eq:cluster}
+             B'=3V_0+G_0+3\sum_{\mathrm{later}}b_i+3z+l .
+\end{equation}
+The ordinary tangents are inside. Each previously enlarged cone gives
+one line and restricts to~\eqref{eq:enlarge} in the next space.
+At the first step \(2l\) inside cofactors produce \(l\) pairs as in
+Section~\ref{sec:one-move}. They remain inside in later cuts.
+Thereafter the \(l\) lines come from existing lines placed outside.
+The \(z\) outside cofactors give \(z\) new internal lines. Thus \(R_0\)
+decreases by \(z\), and also by \(2l\) on the first step. The calculation
+chooses \(l\) at least twice the largest of \(3\) and the widths
+\(3b_i\) of the later groups, adjusting it by at most two to make \(z\)
+integral.
+
+\paragraph{Independence after removing a group.}
+For \(h>0\) the quadratic quotient is the full exterior square of
+\(K/U\). Projections of general isotropic three-planes are general
+unrestricted three-planes in that quotient. In a complementary lift
+one can cancel the specified Gram matrix by a map to the nondegenerate
+\(U\) of dimension \(2h\). A symmetric matrix of size three or an
+alternating matrix of rank at most two can be realized there. The same
+argument applies to two-planes, avoiding the radical by taking general
+projections.
+
+For a later group we need dominance for an entire tuple sharing a line.
+Prescribe a general projected common letter and \(2b_i\) independent
+projected letters in pairs. Orthogonally the projected common letter
+may be taken nonisotropic. We cancel its norm by a component in \(U\),
+whose perpendicular in \(U\) has dimension at least seven. For each
+pair separately we solve its two pairings with the lifted common letter,
+then realize the remaining two-by-two Gram prescription in that
+perpendicular. In the alternating case a hyperbolic pair in \(U\)
+beginning with a nonzero component of the common letter supplies a
+partner for the two pairing equations. The remaining nondegenerate
+space has dimension at least two. There is no prescribed pairing
+between distinct pairs. This proves dominance before imposing the
+open conditions on their cross-pairings. The latter conditions are
+dense in the irreducible family, so dominance persists.
+
+The later cofactor groups can first be placed on disjoint supports,
+using \(2b_i+2\) coordinates for each, including a hyperbolic pair
+for its common letter. The check
+\[
+        2\Bigl(h+\sum_{\mathrm{later}} b_i\Bigr)
+            +2\,\#\{\text{later groups}\}+10\le d
+\]
+leaves room even for a radical. These groups are thus independent.
+By the dominance just proved they admit general linear motion in
+the quotient. We can insert the ordinary width-three cofactors after
+them by Lemma~\ref{lem:insert}, since the \(l\) lines in
+\eqref{eq:cluster} supply twice the maximum preceding width.
+When \(h=0\) there are no later groups and the first quadratic target
+is nondegenerate. After removing all groups, up to six further cuts
+may use \(3V_0+G_0+3z+l=D_s(d,2)\) with \(3\le l\le5\).
+Only width-three cofactors and lines occur there. For an odd target
+the cofactors avoid the radical subspace as in Section~\ref{sec:odd}.
+The terminal cubic test is given in Section~\ref{sec:finish}.
+
+\subsection{Cubic lists from the quartic kernel}\label{sec:cubside}
+
+The first kernel instead follows~\eqref{eq:splitA} with \(E-E_S\)
+in place of \(E\). The function \code{A1} searches for feasible
+\((v,y,p)\) subject to
+\[
+ 0\le v\le a,\quad y,p\ge0,\quad y+2p\le c,\qquad
+ (g-1)y+p=V_*+vQ ,
+\]
+where \(V_*\) uses the new excess. At the cubic image of vector
+dimension \(m\) put \(a_m=m-6+s\). Besides \(v\) tangents,
+\(r'=a-v\) cofactors of width four and \(y\) lines there are
+\(c'=c-y-2p\) single images of width \(a_m\), \(p\) paired images
+of width \(2a_m-1\), and on the first step the groups from the
+quartic kernel of total width \(ba_m+\delta\). We explain their
+behavior under further cuts.
+
+\begin{lemma}\label{lem:slots}
+A single image or a paired image can be specialized inside one cubic
+tangent of independently general center. In successive cubic cuts it
+can instead be retained with its defining planes inside, contributing
+one quadratic column for a single image and two for a pair at each cut.
+\end{lemma}
+\begin{proof}
+A single image has a double factor \([P]\) on an isotropic two-plane.
+For a pair the two factors come from \(P_1,P_2\) with \(P_1+P_2=J\)
+an isotropic three-plane. The common line is \(\CC[J]\).
+In the preceding cut the outside bases were
+\(P_i+\langle e+x_i\rangle\). The projecting extensions are represented
+by vectors \(w\) in the hyperplane, modulo \(P_i\), perpendicular to
+\(P_i,e+x_i\) and also to \(z_i\) in the symmetric case.
+
+For the alternating form, varying the third vector of \(J\) shows
+that \([P_i]\wedge w\) belongs to \(T(J)\). For a single image one
+may first choose an isotropic extension \(J\) of \(P_i\).
+Orthogonally, let \(h_i\) complete \(P_i\) to \(J\), and replace \(x_i\)
+by \(x_i+t h_i\) with \(x_i\perp J\) of norm \(-1\). Choose
+\(z_i\perp J,x_i\) nonisotropic. At \(t=\infty\) the limiting constraint
+is perpendicularity to \(h_i\) in addition to \(P_i,z_i\). These
+constraints stay independent, and the limiting space lies in \(T(J)\).
+For a pair the initial \(x_i\) are opposite. The two limits still
+intersect precisely in \(\CC[J]\), and the transferred kernel vector
+is unchanged because \([J]\wedge h_i=0\). Moving the whole flag gives
+a general \(J\) for each block. The limit is needed only for this
+rank test.
+
+For repeated cuts the two-planes and the fixed constraint directions
+can be chosen in a final nondegenerate subspace. Successive removed
+directions are orthogonal letters or hyperbolic pairs. In an initially
+odd alternating cubic space, let \(f\) be its radical and \(e\)
+the preceding outside letter. We choose \(x_i\) in the final even
+space perpendicular to \(J\), nonzero modulo \(J\), using \(x,2x\)
+for a pair. The coefficient of \(f\) is freely prescribed by solving
+the equation with \(x_i\) on \(P_i^\perp\). The internal constraint
+then becomes perpendicularity to \(x_i\). In an initially even
+alternating space the preceding outside letter was radical, so this
+constraint already has that form. Every further cutting direction is
+available. A single image contributes \([P]\) and loses one internal
+dimension. A pair contributes \([P_1],[P_2]\) and loses two, with its
+common line remaining inside. The same tangent containment therefore
+applies at a nondegenerate terminal dimension \(d\), with widths
+\(a_d,2a_d-1\).
+\end{proof}
+
+\paragraph{The first cubic cut of a transferred group.}
+The cubic space \(K\) here has nondegenerate form. In the preceding
+quartic cut the common line \(L\) puts the entire group in the cubic
+image by injectivity. Write \(L=\langle e'+x'\rangle\) for the outside
+letter \(e'\) of that cut, with \(U_i\subset K,\ x'\perp U_i\).
+Orthogonally \(x'\) has norm \(-1\), and in the alternating case
+\(e'\) was radical and \(x'\ne0\). For the first cut \(K\supset K'\)
+we place all \(U_i\) in \(K'\) and the difference direction \(u_0\)
+outside. We choose \(x_0\in K'\) perpendicular to the \(U_i\) with
+\(e+x_0\) perpendicular to the generator of \(L\). In the alternating
+case the pairing of \(x_0,x'\) cancels that of \(e,e'\).
+Orthogonally \(x_0,x'\) can be perpendicular vectors of norm \(-1\)
+in \(K'\), and \(u_0\) the sum of the outside unit vector and a third
+perpendicular vector of norm \(-1\) inside. In the alternating case
+\(u_0\) can be the outside letter of a hyperbolic pair, with the other
+data in its nondegenerate complement. The test leaves at least twelve
+coordinates beyond \(2b\).
+
+Subtracting a multiple of the generator of \(L\) puts an extending
+vector in \(K\). The projected cone is \([U_i]\wedge w\) with
+\(w\perp U_i,x'\) and, only for \(s=0\),
+\(w\perp x_0+\tau_i u_0\). Its width is \(a_m\). Since the constraints
+remain independent on \(K'\), the cone gives one quadratic direction
+\([U_i]\). The transferred cross terms give the injective image of the
+original relations in \(\sum_{i<j}U_i\wedge U_j\), by the outside
+coefficient of \(u_0\). Arranging the supports of different groups
+disjointly therefore gives \(b+\delta\) independent quadratic columns.
+We count their entire sum as one block. At an odd quadratic target its
+support misses the radical. The isometries of the target lift to the
+parent by the stabilizer argument following~\eqref{eq:hyperplane}.
+
+The cones left in \(K'\) have width \(a_{m-1}\). For the kernel test
+we may enlarge them to~\eqref{eq:enlarge} at cost \(2-s\) each. Their
+two-planes can be independently general. In a nondegenerate space
+the fixed perpendicular directions can be chosen in their common
+complement. In an odd alternating space the projections can be chosen
+freely in the even part, initially with zero radical coordinates.
+One shear realizes an arbitrary graph on their direct sum. At every
+later cut each enlarged cone contributes just one direction in the
+quadratic quotient. Thus its extra \(2-s\) columns can be carried
+inside until the terminal test, where they are charged. The constraints
+can all be placed in a final complement, since \(2b+20\le N\),
+\(m=N-2\) initially, and at most six cubic cuts occur.
+
+These arguments require only the marginal dominance of
+Section~\ref{sec:opens}. In the quadratic quotient the double factors
+or pairs move by independent isometries, each lifting one cut back.
+In the kernel they may be placed farther inside, with the remaining
+constraints perpendicular to the cutting directions. The two open
+conditions can therefore be intersected successively, starting at the
+last cut. No independent motion of the two members of a pair is used.
+
+\paragraph{Integer choices for the cubic cuts.}
+In \code{cubside}, at step \(i\) put \(d=m-i\) and let \(q_0=\delta\)
+at \(i=1\), zero otherwise. If \(z\) cofactor bases are outside, the
+number of extra quadratic lines required is
+\begin{equation}\label{eq:cubside}
+       l=D_s(d,2)-3v-c'-2p-b-q_0-3z .
+\end{equation}
+We use \(3\le l\le5\) unless \(q_0>0\), in which case
+\(2(b+q_0)\le l\le2(b+q_0)+2\). Existing lines come first.
+The remaining \(l'=\max(0,l-y)\) lines are obtained by pairing \(2l'\)
+inside cofactors. With \(L_0\) the number of retained cofactor pairs
+the new counts are
+\[
+           (y,r',L_0)\longmapsto
+           (y+z-l+l',\ r'-z-2l',\ L_0+l').
+\]
+All multiplicities must be available. After the possible first block
+of width \(b+q_0\), the only nonline insertions have widths three
+and two. For \(q_0>0\) the indicated line margin pays the general
+bound of Lemma~\ref{lem:insert}. Otherwise \code{direct} tests the
+bound. The incoming small blocks avoid the radical subspace when
+necessary. Subtraction gives the continuing load, with the \(b\)
+cones still counted at widths \(a_d\) until enlargement is charged.
+
+\subsection{Terminal tests}\label{sec:finish}
+The test \code{finish3} takes place in a nondegenerate space of
+dimension \(d\ge24\). The \(V_0\) ordinary cubic tangents are
+independent when \(V_0t_s(d,3)\le D_s(d,3)\) by
+Proposition~\ref{prop:cubic}. If enough tangent positions remain, we
+reserve one per single image and per pair by Lemma~\ref{lem:slots}.
+In the alternating case a full cone~\eqref{eq:enlarge} also fits in
+a tangent by varying the third letter. Orthogonally the enlarged
+cones of width \(d-4\) are inserted by Lemma~\ref{lem:insert}.
+
+When this reservation is unavailable, the pairs, enlarged cones and
+single images are inserted in that order after the ordinary tangents.
+For a batch of multiplicity \(a_0\) and width \(w\), if \(H_0\)
+dimensions are free before the batch, the test is
+\[
+                 H_0-(a_0-1)w>t_s(d,3)(w-1).
+\]
+All preceding widths are bounded by \(t_s(d,3)\). The final nonline
+batches have widths seven and four, in that order. The calculation
+charges all enlargement costs in the remaining codimension. The free
+lines then give maximal rank after restriction to the original cones.
+
+A continuing quartic kernel can also stop at a nondegenerate space
+using an independent list of \(A\) tangent positions and \(C\) cone
+positions. It suffices that \(a\le A,\ a+c\le A+C\).
+Indeed an alternating cone lies in a tangent by variation of the last
+letter. Orthogonally the constraint in~\eqref{eq:cone} can tend to an
+isotropic direction modulo the base. The width is unchanged and the
+limit is the space of last-letter variations at the resulting four-plane.
+The terminal planes of these flags may be independently general.
+The required lists come either from the insertion test, the mixed
+matrices in dimension \(36\), or a smaller pure tangent calculation.
+A smaller pure bound must itself be a direct matrix or pass the
+procedure of Section~\ref{sec:counts} without \code{multi}. Thus the
+test does not assume the quartic conclusion.
+
+\subsection{Completion of the enumeration}\label{sec:complete}
+A format is a triple \((s,N,k)\), independently of the number of orders
+tested. The routine \code{coverage} visits every admissible format with
+\(4\le k<50\) below the relevant threshold, namely \(N<4000\) for
+\(k=4,5\) and \(N<10\,000\) for \(6\le k<50\). There are
+\(445\,470\) orthogonal and \(222\,735\) symplectic formats.
+For each, the routine requires both critical orders, counted only once
+if they agree. The disjoint counts, assigning a format to the last
+method needed, are
+\[
+\begin{array}{@{}lr@{}}
+\toprule
+ \text{Method}&\text{Formats}\\
+\midrule
+ \text{Direct matrices or the exceptional quartic}&169\\
+ \text{Hyperplane cuts of Section~\ref{sec:counts}}&667\,728\\
+ \text{Additional quartic procedure}&308\\
+\midrule
+ \text{Total}&668\,205\\
+\bottomrule
+\end{array}
+\]
+In particular failure of a sufficient insertion bound never yields a
+claim of defect. The final assertion of the enumeration requires the
+uncovered list to be empty.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Section~\ref{sec:clifford} gives both bounds in every exceptional
+format, and Proposition~\ref{prop:cubic} settles the remaining cubic
+formats. For \(k\ge4\) the two uniform propositions and the finite
+enumeration exhaust the stated range. The projections conserve the
+entire load, with the signs of the excesses controlled by
+\eqref{eq:splitS}, \eqref{eq:splitA} and~\eqref{eq:surplus}.
+The certificates of Appendix~\ref{sec:certificates} supply the
+finite rank inputs. Applying the critical-order argument of
+Section~\ref{sec:rank} and subtracting the radial dimension yields
+\eqref{eq:theorem}.
+\end{proof}
+
+
+\appendix
+\section{Exact rank certificates}\label{sec:certificates}
+
+The finite part consists of explicit rank lower bounds and the integer
+tests described in Sections~\ref{sec:counts} and~\ref{sec:quartic}.
+The accompanying \code{verify.py} contains the parameters, matrix
+construction and elimination. It regenerates the matrices without using
+a table of previously computed ranks. The geometric reductions,
+transversality implications, common-parameter arguments and uniform
+estimates are analytic.
+
+\subsection{The register of matrices}\label{sec:register}
+One record of the string \code{PLANS} has the form
+\[
+                   (s,N,k,L,h,r,b,f,M,e,\text{seed})
+\]
+followed by \(N\) weights and \(Lf\) coordinate triples.
+Here \(L=0\) denotes a full space, \(L=1\) the quotient \(F\) and
+\(L=2\) the initial quotient \(G\) of Section~\ref{sec:cubic}.
+There are \(r\) unrestricted points and, for \(L=1,2\), \(b\)
+restricted points on each side, including \(f\) coordinate triples.
+The flag \(e\) requests an extra point, restricted for \(L=1\) and
+unrestricted for the original matrices. It vanishes for perfect
+cases and \(L=2\). The case \(L=0,\ b>0\) is a mixed quartic test.
+The label \(L=3\) denotes an original matrix computed with nested
+cyclic subgroups.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Configuration & Orthogonal & Symplectic\\
+\midrule
+Full space, degree three &43&32\\
+One restriction, degree three &27&27\\
+Two restrictions, degree three &1&1\\
+Full space, degree four &55&20\\
+Full space, degree five &34&18\\
+Full space, degree six &14&8\\
+Full space, degree seven &8&5\\
+Full space, degree eight &2&3\\
+Full space, degree nine &0&1\\
+Mixed degree four in dimension \(36\)&5&14\\
+\midrule
+Total &189&129\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \(318\) configurations have \(72\,251\) finest characters
+in total, summing the moduli \(M\), and total row dimension
+\(39\,943\,981\), counting the original quotient dimensions before
+coordinate pivots. The \(19\) mixed configurations give several
+different lists in the same two formats. These figures exclude the
+small checks described below.
+
+\subsection{Frames, columns and row restrictions}\label{sec:frames}
+The consecutive pairs in each nondegenerate summand have matrix entries
+\(B_{2i,2i+1}=1,\ B_{2i+1,2i}=1-2s\), with indices starting at zero.
+An unpaired orthogonal letter has norm one. The summands respect the
+restrictions of the chosen quotient. On the first \(k\) pairs of the
+allowed space the even rows of a frame form the identity. Let \(Y\)
+be the odd rows of those pairs, let \(Z\) consist of the remaining
+rows, and put \(C=Z^{\mathsf t}B'Z\) for the remaining form \(B'\).
+The frame equation is
+\begin{equation}\label{eq:frame}
+                 Y+(1-2s)Y^{\mathsf t}=-C .
+\end{equation}
+The strict lower triangle is free, as is the alternating diagonal.
+The orthogonal diagonal is \(-C_{ii}/2\). The entries of \(Z\), these
+free entries and the radial scale give exactly \(t_s(N,k)\) coordinates
+for an unrestricted cone chart.
+
+Each Pl\"ucker row is a determinant. The routine \code{gen} computes
+its first derivatives by cofactors and differentiates the dependent
+entries in~\eqref{eq:frame}. At a nonsingular minor the adjugate is
+the determinant times the inverse. At rank \(k-1\) elimination with one
+skipped column gives the left and right null vectors. Their outer
+product is scaled by the signed product of the other pivots, with the
+sign for moving the skipped column to the end. At smaller ranks all
+first cofactors vanish. Only replacements into the opposite \(h\)-space
+are needed for restricted centers. A coordinate triple uses distinct
+hyperbolic pairs, with no repeated edge between triples on the same
+side. Its \(3h\) coordinate columns occupy distinct rows. Deleting
+these rows and columns is elimination with these pivots first.
+
+For a full alternating space the retained \(k\)-subsets have increasing
+indices \(a_i\ge2i\), \(0\le i<k\). Their number is \(D_1(N,k)\).
+Indeed a forbidden path of selected and unselected letters first
+reaches excess two of selected letters. Reflecting its prefix up to
+that hit gives a path with \(k-2\) selected letters, reversibly.
+Independence on the retained rows suffices for a lower bound. For one
+restriction the triples must meet the first \(h\)-space. In the
+alternating case we further omit the \(h\) triples entirely in that
+space of the forms \(01a,023,123\), where \(2\le a<h\). For two
+restrictions we retain the triples meeting both summands. These maps
+vanish on the quotient denominators. The program checks the full
+row counts against the dimensions of the respective quotients.
+
+In a mixed quartic record the \(b\) extra blocks are cones. The first
+three frame letters form the base, and only the last letter varies.
+In~\eqref{eq:frame} this uses the last column of \(Z\) and, for \(s=1\),
+the last diagonal entry of \(Y\). Together with the radial column these
+give \(N-7+s\) directions. In the symmetric case they realize the
+isotropic limit of the constraint described in Section~\ref{sec:finish}.
+The mixed tests require independence alone.
+
+\subsection{Character projections and residual columns}\label{sec:characters}
+Opposite letters have opposite weights modulo \(M\), and unpaired
+letters in these data have weight zero. Let \(\zeta\) be a primitive
+complex \(M\)-th root of unity and let \(g\) act diagonally with entries
+\(\zeta^{w_i}\). It is an isometry preserving the restrictions. On wedge
+rows, weights add. If \(U\) is the sum of representative column spaces,
+then
+\begin{equation}\label{eq:fourier}
+ P_a=\frac1M\sum_{i=0}^{M-1}\zeta^{-ai}g^i,\qquad
+ \sum_{i=0}^{M-1}g^iU=\bigoplus_{a\bmod M}P_a U .
+\end{equation}
+Here \(P_a\) simply retains the rows of weight \(a\). This identity
+also holds on the selected rows. In particular a full orbit of
+translates of a tangent is represented by just one copy of its columns
+in each character.
+
+For ordinary orbits the program uses \(\floor{r/M}\) unrestricted
+representatives and \(\floor{(b-f)/M}\) representatives on each
+restricted side, with the analogous count for mixed cones. If these
+supply \(q\) columns per character, every character must give \(q\)
+pivots. The same row operations act on the residual columns, including
+the extra point. The rows remaining below the pivots are stacked across
+all characters. On this single matrix we test independence of the
+residual columns before the extra point and spanning after it, with
+only independence required in the mixed case. Thus the residual
+columns are counted just once. All characters use the same
+representatives and residual points.
+
+For instance, \(\OG(8,19)\) has affine tangent width \(53\) and
+\(\binom{19}{8}=75\,582\). The test uses \(43\) characters.
+At order \(1426\) the required rank is \(1426\cdot53=75\,578\).
+After those pivots the extra tangent has to cover four rows in total.
+
+\subsection{Nested cyclic subgroups}
+For \(L=3\), \(M=2^p\) and the parameter \(h\) is a positive
+allowance in choosing orbit lengths. An orbit of length \(2^{a+1}\)
+can be eliminated on two fine residues separately. An orbit of
+length \(2^a\) then contributes one representative block on their
+combined remaining rows. Iterating this observation reduces the
+size of the residual elimination.
+
+More precisely, let \(n_{a,c}\) count the rows of weight congruent
+to \(c\bmod 2^a\). Starting at \(a=p\) and decreasing to \(1\),
+if \(u\) centers are already in larger orbits, the number of new
+orbits at level \(a\) is
+\[
+ b_a=\max\left\{0,\floor{\frac{\min_c n_{a,c}-h}{t}}
+                         -\frac{u}{2^a}\right\}.
+\]
+After incrementing \(u\) by \(2^a b_a\) at each level, the remaining
+\(b_0=r-u\) centers are singletons. The extra point is a final
+singleton when requested. Each orbit uses a fresh representative and
+the subgroup generated by \(g^{M/2^a}\).
+
+By~\eqref{eq:fourier}, a separate Fourier change of columns on each
+orbit gives \(tb_a\) columns on each residue modulo \(2^a\), equal
+there to the representative columns. The supports form a binary tree.
+The routine \code{nested} builds chart rows at the leaves with all
+ancestor columns present. At an internal node it concatenates the two
+child matrices below their pivots and eliminates the current \(tb_a\)
+columns, applying the row operations also to the ancestor columns.
+Disjoint nodes at one level have disjoint current supports. Induction
+up the tree gives exactly \(rt\) pivots when all tests succeed. The
+last singleton must span the final \(D-rt\) rows, which are empty in
+a perfect case. A retry in \code{do\_test} replaces the configuration
+as a whole, so ranks from incompatible witnesses cannot be combined.
+
+\subsection{Small matrices and lifting}\label{sec:lift}
+The frames in \code{tangent} and \code{spin} use~\eqref{eq:frame}
+with the deterministic Python generator initialized at \(183\).
+The former evaluates~\eqref{eq:tangent} using the Lie algebra action
+and the latter tests~\eqref{eq:normal}. The two rectangular tensor
+calculations have different roles. The auxiliary routine \code{rect}
+checks spanning with \(9,9,d\) centers in free-factor order.
+For Lemma~\ref{lem:two} the separate \code{square\_rectangles} check
+uses exactly \(d,d,9\), and verifies both the square shape and full
+rank. For each \(s,d\) the generator starts at \(183\). For each free
+factor in order, frames on the other two factors use their orthogonal
+direct sum form, with a radical on each alternating nine-space.
+For frame columns \(u_i=(x_i,y_i)\), the mixed columns are
+\(x_i\otimes y_j-x_j\otimes y_i\) for \(i<j\), tensored with each
+basis letter of the free factor. These prescriptions specify all six
+square witnesses.
+
+The C code draws its frame parameters by the unsigned 32-bit recurrence
+\[
+ a\gets a\mathbin{\mathrm{xor}}(a\ll13),\quad
+ a\gets a\mathbin{\mathrm{xor}}(a\gg17),\quad
+ a\gets a\mathbin{\mathrm{xor}}(a\ll5),
+\]
+returning \((a\bmod127)-63\). The freely chosen entries have rational
+lifts and~\eqref{eq:frame} only divides by two. Hence every nonzero
+minor modulo \(127\) gives a nonzero characteristic-zero minor.
+For the normal tests one also inverts a pivot minor which is a unit
+modulo \(127\). The Fourier changes of basis take place over \(\CC\).
+After these changes the matrices on residue supports consist of
+ordinary chart entries and zeros, so their rank certificates need no
+roots of unity in the prime field. A smaller modular rank would give
+no upper bound over \(\CC\).
+
+\subsection{Exactness of the elimination}
+The dense elimination uses binary32 storage for integers. Reduced
+residues lie in \([-63,63]\), and a block update accumulates at most
+\(256\) products. Including the incoming entry gives the absolute bound
+\[
+                   256\cdot63^2+63=1\,016\,127<2^{24}.
+\]
+This bound applies to the triangular updates as well. With standard
+CPU matrix multiplication using the full binary32 significand, all
+these integer operations are exact. Reduction uses a rounded reciprocal of
+\(127\) and nearest-integer rounding. The absolute error in the quotient
+is bounded by
+\[
+      \bigl((1+2^{-24})^2-1\bigr)\frac{1\,016\,127}{127}
+                        <\frac1{254},
+\]
+the minimum distance of an exact quotient from a half-integer. The
+subtraction of the chosen multiple of \(127\) is exact.
+
+For a full panel, forward operations on the pivot rows accumulate
+in a square array, followed by the backward triangular solve. This
+gives the inverse of the selected pivot submatrix in row-permuted order.
+The trailing update is the Schur complement. Short panels use scalar
+modular pivoting when required. Chart dot products and cofactors are
+computed with integer modular arithmetic, and the small Python tests
+use integer arrays. No rank decision depends on a numerical tolerance.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AOP}
+H.~Abo, G.~Ottaviani and C.~Peterson,
+\emph{Non-defectivity of Grassmannians of planes},
+J. Algebraic Geom. \textbf{21} (2012), no.~1, 1--20.
+\doi{10.1090/S1056-3911-2010-00540-1}.
+
+\bibitem{BD}
+K.~Baur and J.~Draisma,
+\emph{Higher secant varieties of the minimal adjoint orbit},
+J. Algebra \textbf{280} (2004), no.~2, 743--761.
+\doi{10.1016/j.jalgebra.2004.06.009}.
+
+\bibitem{BDG}
+K.~Baur, J.~Draisma and W.~A.~de Graaf,
+\emph{Secant dimensions of minimal orbits: computations and conjectures},
+Experiment. Math. \textbf{16} (2007), no.~2, 239--250.
+\doi{10.1080/10586458.2007.10128997}.
+
+\bibitem{Bor}
+A.~Boralevi,
+\emph{A note on secants of Grassmannians},
+Rend. Istit. Mat. Univ. Trieste \textbf{45} (2013), 67--72.
+\href{https://hdl.handle.net/10077/9600}{hdl:10077/9600}.
+
+\bibitem{BB}
+A.~Boralevi and J.~Buczy\'nski,
+\emph{Secants of Lagrangian Grassmannians},
+Ann. Mat. Pura Appl. (4) \textbf{190} (2011), no.~4, 725--739.
+\doi{10.1007/s10231-010-0171-0}. \arxiv{1006.1925}.
+
+\bibitem{FMR}
+A.~B.~Freire, A.~Massarenti and R.~Rischter,
+\emph{Projective aspects of the geometry of Lagrangian Grassmannians
+and Spinor varieties},
+Bull. Sci. Math. \textbf{159} (2020), 102829.
+\doi{10.1016/j.bulsci.2019.102829}. \arxiv{1812.07474}.
+
+\bibitem{FH}
+W.~Fulton and J.~Harris, \emph{Representation Theory: A First Course},
+Graduate Texts in Mathematics \textbf{129}, Springer, New York, 1991.
+\doi{10.1007/978-1-4612-0979-9}.
+
+\bibitem{Gal}
+V.~Galgano, \emph{Secant varieties of generalised Grassmannians},
+\arxiv{2410.08158v2} (2025).
+
+\bibitem{PWChow}
+Q.~Peng and P.~Wu,
+\emph{Secant dimensions of Chow--Veronese varieties},
+Zenodo, December 30, 2026.
+\href{https://doi.org/10.5281/zenodo.25808506}{doi:\nolinkurl{10.5281/zenodo.25808506}}.
+
+\bibitem{PWSpin}
+Q.~Peng and P.~Wu,
+\emph{Secant Dimensions of Complex Spinor Varieties},
+Zenodo, December 30, 2026.
+\href{https://doi.org/10.5281/zenodo.25804036}{doi:\nolinkurl{10.5281/zenodo.25804036}}.
+
+\bibitem{BC}
+A.~Taveira Blomenhofer and A.~Casarotti,
+\emph{Nondefectivity of invariant secant varieties},
+\arxiv{2312.12335v2} (2024).
+
+\bibitem{WPLag}
+P.~Wu and Q.~Peng,
+\emph{Secant Dimensions of Complex Lagrangian Grassmannians},
+Zenodo, December 30, 2026.
+\href{https://doi.org/10.5281/zenodo.25809145}{doi:\nolinkurl{10.5281/zenodo.25809145}}.
+
+\end{thebibliography}
+\end{document}
+

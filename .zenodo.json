@@ -1,0 +1,34 @@
+{
+  "title": "Secant Dimensions of Non-Maximal Complex Isotropic and Orthogonal Grassmannians",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-31",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "description": "We determine the dimensions of all secant varieties of the Plücker embeddings of complex isotropic k-planes for nondegenerate alternating and symmetric forms in vector dimension N, with k ≥ 3 and N ≥ 2k + 2. Every symplectic Grassmannian in this range is nondefective at every order. In the orthogonal family the only defects are 3, 4 and 1 for OG(3,8) at orders 5, 6 and 7, respectively, 1 for OG(3,9) at order 7, and 4 and 1 for OG(4,10) at orders 14 and 15. Clifford multiplication gives the exceptional upper bounds. In dimensions eight and ten the normal maps from the exterior powers are surjective at suitable sums of rank-one operators. For three-planes, two transverse restrictions give recursions with steps 27 and 54. In higher degree, specialized relations among projected tangents give independent directions in the kernel of a hyperplane projection. Groups of cubic centers with a common line yield further dimension transfers in degree four. Uniform estimates and finite rank calculations establish independence and spanning at the two critical orders.",
+  "keywords": [
+    "secant varieties",
+    "isotropic Grassmannians",
+    "orthogonal Grassmannians",
+    "Plücker embeddings",
+    "Clifford multiplication"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/secant-dimensions-nonmaximal-isotropic-orthogonal-grassmannians",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
