@@ -7,9 +7,11 @@ Qian Peng is the corresponding author. Contact [qianpeng@student.unimelb.edu.au]
 
 [Repository](https://github.com/zxcipo753/secant-dimensions-nonmaximal-isotropic-orthogonal-grassmannians) · [Manuscript source](main.tex) · [Exact verifier](verify.py)
 
+**v1.0.1** credits the ordinary Grassmannian and stationarity arguments, determines the ideals and singular loci of the six exceptional secants, sharpens the odd-dimensional insertion estimate and avoids a duplicate check in `decide`. The classification is unchanged.
+
 ## Result
 
-The manuscript determines every secant dimension in the Plücker embedding for complex totally isotropic vector $k$-planes with $k\ge 3$ and $N\ge 2k+2$. Put $s=0$ for a symmetric form and $s=1$ for an alternating form, with $N$ even in the alternating case. The projective dimension at order $r\ge 1$ is
+The manuscript determines every secant dimension in the Plücker embedding for complex totally isotropic vector $k$-planes with $k\ge 3$ and $N\ge 2k+2$. The form is nondegenerate, symmetric for $s=0$ and alternating for $s=1$, with $N$ even in the alternating case. The projective dimension at order $r\ge 1$ is
 
 $$
 \min\left\{r\left(1+k(N-k)-\binom{k+1}{2}+sk\right),\ \binom Nk-s\binom N{k-2}\right\}-1
@@ -25,6 +27,8 @@ minus the defect in the table. Every unlisted defect is zero. In particular ever
 | $\mathrm{OG}(3,9)$ | 7 | 83 | 82 | 1 |
 | $\mathrm{OG}(4,10)$ | 14 | 209 | 205 | 4 |
 | $\mathrm{OG}(4,10)$ | 15 | 209 | 208 | 1 |
+
+Corollary 3.2 gives generators of the six homogeneous ideals by Clifford minors in even dimension and a Pfaffian in dimension nine. All six affine cones are normal and Cohen–Macaulay, with singular locus given by a further drop in Clifford rank. The three hypersurfaces have reduced equations of degrees 8, 8 and 16, respectively, on the three varieties in table order. The middle equation is a Pfaffian.
 
 Maximal isotropic Grassmannians, the odd maximal orthogonal Plücker embedding of weight $2\omega_n$, ordinary Grassmannians and $k=1,2$ are outside the theorem.
 
@@ -44,7 +48,7 @@ On macOS the verifier links Accelerate. It supports Zig with the macOS command-l
 
 - The small tests compute the exceptional tangent ranks and the two even-dimensional Clifford normal-map ranks modulo 127. They also check the cubic residues and tensor ranks. For the extension step in Section 4, `square_rectangles()` tests the six square matrices with $d,d,9$ centers in free-factor order, separately from the auxiliary spanning tests.
 - The registry contains 318 configurations, 72,251 finest characters and 39,943,981 total row dimensions. It includes 299 ordinary or quotient configurations and 19 mixed quartic configurations. A complete run reconstructs the columns and verifies the required pivots. The small tests are separate from these totals.
-- The integer sweep covers 668,205 higher-degree finite formats. A format is one form type, ambient dimension and plane dimension. Both critical orders must pass, with a single test when the orders agree. The sweep uses 169 direct or exceptional formats, 667,728 formats handled by the ordinary hyperplane cuts and 308 requiring the additional quartic procedure.
+- The integer sweep covers 668,205 higher-degree finite formats. A format specifies the form type, ambient dimension and plane dimension. Both critical orders must pass. When $t$ divides $D$, there is one distinct critical order, and `decide` calls `branches` once. The sweep uses 169 direct or exceptional formats, 667,728 formats handled by the ordinary hyperplane cuts and 308 requiring the additional quartic procedure.
 
 A successful full run ends with
 
@@ -54,7 +58,7 @@ Higher-degree finite formats 668205 by matrices/exceptions, ordinary cuts, clust
 REMAINING_OPEN_FORMATS = 0
 ```
 
-The manuscript proves that nonzero modular minors lift to characteristic zero. It also proves the Clifford upper bounds, the geometric specialization and projection arguments, the simultaneous rank conditions on shared parameters, and the estimates for the infinite ranges. A failed pivot search gives no upper bound. The final zero counts uncovered formats in the stated finite sweep.
+The manuscript proves that nonzero modular minors lift to characteristic zero. The claims on ideals, normality and singular loci are proved in the text using the Clifford pairing, the geometry of rank strata and the classical Cohen–Macaulay theorem for generic determinantal rings. The text also supplies the Clifford upper bounds, the geometric specialization and projection arguments, the simultaneous rank conditions on shared parameters, and the estimates for the infinite ranges. A failed pivot search gives no upper bound. The final zero counts uncovered formats in the stated finite sweep.
 
 ## Citation and license
 

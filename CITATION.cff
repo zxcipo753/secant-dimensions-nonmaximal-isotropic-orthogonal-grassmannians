@@ -14,7 +14,7 @@ contact:
   - family-names: "Peng"
     given-names: "Qian"
     email: "qianpeng@student.unimelb.edu.au"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-31"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/zxcipo753/secant-dimensions-nonmaximal-isotropic-orthogonal-grassmannians"

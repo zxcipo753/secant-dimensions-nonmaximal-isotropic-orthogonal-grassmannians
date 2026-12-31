@@ -407,7 +407,9 @@ def branches(s,N,k,r,fast=False,detail=False):
 
 def decide(s,N,k,fast=False):
     t=T(s,N,k);r,d=divmod(D(s,N,k),t)
-    return max(branches(s,N,k,r,fast),branches(s,N,k,r+(d>0),fast))
+    # A perfect format has one distinct critical order.
+    lower=branches(s,N,k,r,fast)
+    return lower if d==0 else max(lower,branches(s,N,k,r+1,fast))
 
 MIX=defaultdict(list)
 PURE=set()
